@@ -93,9 +93,9 @@ class HanadiModelClassifier:
     MODEL_NAMES = ("codebert", "distilroberta", "lightgbm")
     LARGE_WEIGHT_THRESHOLD = 1e10
     HF_MODEL_REPOS = {
-        "codebert": "remasquma/baseera-codebert",
-        "distilroberta": "remasquma/baseera-distilroberta",
-        "lightgbm": "remasquma/baseera-models",
+        "codebert": "remasquma/baceer-codebert",
+        "distilroberta": "remasquma/baceer-distilroberta",
+        "lightgbm": "remasquma/baceer-lightgbm",
     }
 
     def __init__(self, model_dir: Optional[str] = None):
@@ -113,8 +113,9 @@ class HanadiModelClassifier:
         chosen_distilroberta = distilroberta_v2 if os.path.isdir(distilroberta_v2) else distilroberta_v1
 
         self.workspace_root = workspace_root
-        self.lgbm_v3_path = os.path.join(workspace_root, "models", "lightgbm_v3", "lgbm_model_v3.pkl")
-        self.lgbm_v3_vec_path = os.path.join(workspace_root, "models", "lightgbm_v3", "tfidf_vectorizer_v3.pkl")
+        self.lgbm_dir = os.path.join(workspace_root, "models", "lightgbm_v3")
+        self.lgbm_v3_path = os.path.join(self.lgbm_dir, "lgbm_model_v3.pkl")
+        self.lgbm_v3_vec_path = os.path.join(self.lgbm_dir, "tfidf_vectorizer_v3.pkl")
 
         self.model_dir = chosen_codebert
         self.model_root = default_root
@@ -380,10 +381,17 @@ class HanadiModelClassifier:
         import sklearn
         from sklearn.exceptions import InconsistentVersionWarning
 
+        # Ensure LightGBM artifacts are available (download from remasquma/baceer-lightgbm if needed)
+        self._ensure_model_weights_available("lightgbm", self.lgbm_dir)
+
         # Prefer LightGBM V3 if available
         if os.path.isfile(self.lgbm_v3_path) and os.path.isfile(self.lgbm_v3_vec_path):
             model_path = self.lgbm_v3_path
             vectorizer_path = self.lgbm_v3_vec_path
+            self.model_versions["lightgbm"] = "v3"
+        elif os.path.isfile(os.path.join(self.lgbm_dir, "lgbm_model.pkl")) and os.path.isfile(os.path.join(self.lgbm_dir, "tfidf_vectorizer.pkl")):
+            model_path = os.path.join(self.lgbm_dir, "lgbm_model.pkl")
+            vectorizer_path = os.path.join(self.lgbm_dir, "tfidf_vectorizer.pkl")
             self.model_versions["lightgbm"] = "v3"
         else:
             model_path = os.path.join(self.model_root, "lgbm_model.pkl")
@@ -429,31 +437,48 @@ class HanadiModelClassifier:
         )
 
     def _ensure_model_weights_available(self, name: str, model_dir: str) -> None:
-        """Attempt to download weights from Hugging Face if missing and in cloud/download mode."""
-        safetensors_path = os.path.join(model_dir, "model.safetensors")
-        best_model_path = os.path.join(model_dir, "best_model.pt")
-        if os.path.isfile(safetensors_path) or os.path.isfile(best_model_path):
-            return
-
-        auto_download = os.getenv("BASEERA_AUTO_DOWNLOAD_MODELS", "0") == "1"
-        cloud_mode = os.getenv("BASEERA_CLOUD_MODE", "0") == "1"
-        if not (auto_download or cloud_mode):
-            return
-
+        """Attempt to download model artifacts from Hugging Face if missing."""
         repo_id = self.HF_MODEL_REPOS.get(name)
         if not repo_id:
             return
 
+        if name == "lightgbm":
+            has_v3 = os.path.isfile(self.lgbm_v3_path) and os.path.isfile(self.lgbm_v3_vec_path)
+            has_alias = os.path.isfile(os.path.join(model_dir, "lgbm_model.pkl")) and os.path.isfile(os.path.join(model_dir, "tfidf_vectorizer.pkl"))
+            if has_v3 or has_alias:
+                return
+        elif name == "codebert":
+            safetensors_path = os.path.join(model_dir, "model.safetensors")
+            config_path = os.path.join(model_dir, "config.json")
+            if os.path.isfile(safetensors_path) and os.path.isfile(config_path):
+                return
+        elif name == "distilroberta":
+            best_model_path = os.path.join(model_dir, "best_model.pt")
+            config_path = os.path.join(model_dir, "config.json")
+            if os.path.isfile(best_model_path) and os.path.isfile(config_path):
+                return
+
+        # Check if download is disabled via environment
+        if os.getenv("BASEERA_DISABLE_HF_DOWNLOAD", "0") == "1":
+            logger.info("HF download disabled via BASEERA_DISABLE_HF_DOWNLOAD for %s", name)
+            return
+
         try:
-            logger.info("Weights missing for %s in %s; attempting download from Hugging Face repo %s...", name, model_dir, repo_id)
+            os.makedirs(model_dir, exist_ok=True)
+        except Exception as exc:
+            logger.warning("Could not create model directory %s: %s", model_dir, exc)
+            return
+        try:
+            logger.info("Artifacts missing for %s in %s; downloading from public Hugging Face repo %s...", name, model_dir, repo_id)
             from huggingface_hub import snapshot_download
             snapshot_download(
                 repo_id=repo_id,
                 local_dir=model_dir,
                 local_dir_use_symlinks=False,
-                ignore_patterns=["*.msgpack", "*.h5", "flax_model.msgpack", "rust_model.ot"],
+                ignore_patterns=["*.msgpack", "*.h5", "flax_model.msgpack", "rust_model.ot", ".git*"],
+                token=None,  # Public repository: strictly unauthenticated
             )
-            logger.info("Successfully fetched %s weights from %s", name, repo_id)
+            logger.info("Successfully fetched %s artifacts from %s", name, repo_id)
         except Exception as exc:
             logger.warning("Hugging Face download failed for %s (%s): %s (Proceeding in fallback mode)", name, repo_id, exc)
 

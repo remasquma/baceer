@@ -22,17 +22,12 @@ reports/*.txt
 uploads/*
 !uploads/.gitkeep
 
-# Large AI Neural Weights (>50MB) - Hosted on Hugging Face Hub
+# AI Model Weights & Serialized Artifacts - Hosted on Hugging Face Hub
 *.safetensors
 *.bin
 *.pt
 *.onnx
-
-# Explicitly track LightGBM V3 serialized models (lightweight <2.5MB)
-!models/lightgbm_v3/lgbm_model_v3.pkl
-!models/lightgbm_v3/tfidf_vectorizer_v3.pkl
-!core/ai/models/Nazzoor_Models/lgbm_model.pkl
-!core/ai/models/Nazzoor_Models/tfidf_vectorizer.pkl
+*.pkl
 
 # Secrets, Environment Credentials, and Sensitive Files
 .env

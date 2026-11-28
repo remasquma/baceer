@@ -7,7 +7,10 @@ import sys
 import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from data.lightgbm_v3.http_parser import HttpParserV3
+try:
+    from data.lightgbm_v3.http_parser import HttpParserV3
+except ModuleNotFoundError:
+    pytest.skip("data module excluded from deployment release", allow_module_level=True)
 
 def test_parse_standard_get():
     raw = (

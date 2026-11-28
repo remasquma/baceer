@@ -146,7 +146,12 @@ async def local_model_status():
         "model_label_statuses": dict(local_ai_classifier.model_label_status),
         "model_compatibility": dict(local_ai_classifier.model_compatibility),
         "model_integrity": dict(local_ai_classifier.model_integrity),
-        "hf_repository": "https://huggingface.co/remasquma/baseera-models",
+        "hf_repositories": {
+            "lightgbm": "https://huggingface.co/remasquma/baceer-lightgbm",
+            "codebert": "https://huggingface.co/remasquma/baceer-codebert",
+            "distilroberta": "https://huggingface.co/remasquma/baceer-distilroberta",
+        },
+        "hf_repository": "https://huggingface.co/remasquma/baceer-lightgbm",
     }
 
 
