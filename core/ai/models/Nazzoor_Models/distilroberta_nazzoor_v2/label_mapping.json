@@ -1,0 +1,28 @@
+{
+  "categories": [
+    "SQLI",
+    "XSS",
+    "CMDI",
+    "PATH_TRAVERSAL",
+    "SSRF",
+    "XXE",
+    "DESERIALIZATION",
+    "AUTH_ATTACK",
+    "HEADER_INJECTION",
+    "PROTOCOL_ATTACK",
+    "OTHER"
+  ],
+  "cat2idx": {
+    "SQLI": 0,
+    "XSS": 1,
+    "CMDI": 2,
+    "PATH_TRAVERSAL": 3,
+    "SSRF": 4,
+    "XXE": 5,
+    "DESERIALIZATION": 6,
+    "AUTH_ATTACK": 7,
+    "HEADER_INJECTION": 8,
+    "PROTOCOL_ATTACK": 9,
+    "OTHER": 10
+  }
+}

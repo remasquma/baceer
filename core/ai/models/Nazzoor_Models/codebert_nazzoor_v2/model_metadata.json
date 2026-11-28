@@ -1,0 +1,63 @@
+{
+  "model_name": "CodeBERT Nazzoor v2 (Fine-Tuned)",
+  "base_model": "microsoft/codebert-base",
+  "created_at": "2026-11-28T12:05:51Z",
+  "architecture": "RobertaForSequenceClassification (12 layers, 12 heads, 768 hidden)",
+  "num_labels": 2,
+  "id2label": {
+    "0": "BENIGN",
+    "1": "MALICIOUS"
+  },
+  "training_dataset": "data/lightgbm_v3/splits/train_v3.jsonl (isolated_parameter stratified)",
+  "training_samples": 3569,
+  "validation_samples": 1000,
+  "best_val_f1": 1.0,
+  "weights_sha256": "4e94d9dc3ac78eb0f3f45ea164dcb32ba45e58bab5c2cad114121a7923cc684a",
+  "hyperparameters": {
+    "seed": 42,
+    "epochs_trained": 3,
+    "batch_size": 32,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "class_weights": [
+      1.0197,
+      0.981
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0216,
+      "val_loss": 0.0001,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_fpr": 0.0,
+      "epoch_duration_sec": 996.19
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0061,
+      "val_loss": 0.0002,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_fpr": 0.0,
+      "epoch_duration_sec": 1015.79
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0038,
+      "val_loss": 0.0001,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_fpr": 0.0,
+      "epoch_duration_sec": 1072.21
+    }
+  ]
+}

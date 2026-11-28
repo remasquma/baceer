@@ -1,0 +1,67 @@
+{
+  "add_cross_attention": false,
+  "architectures": [
+    "DistilRobertaMultiTaskSecurityClassifier"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "dtype": "float32",
+  "eos_token_id": 2,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 6,
+  "pad_token_id": 1,
+  "problem_type": "single_label_classification",
+  "tie_word_embeddings": true,
+  "transformers_version": "5.22.1",
+  "type_vocab_size": 1,
+  "use_cache": false,
+  "vocab_size": 50265,
+  "base_model": "distilroberta-base",
+  "num_binary_classes": 2,
+  "binary_labels": [
+    "BENIGN",
+    "MALICIOUS"
+  ],
+  "num_attack_categories": 11,
+  "attack_categories": [
+    "SQLI",
+    "XSS",
+    "CMDI",
+    "PATH_TRAVERSAL",
+    "SSRF",
+    "XXE",
+    "DESERIALIZATION",
+    "AUTH_ATTACK",
+    "HEADER_INJECTION",
+    "PROTOCOL_ATTACK",
+    "OTHER"
+  ],
+  "max_length": 180,
+  "training_checkpoint_step": 150,
+  "validation_metrics": {
+    "val_loss": 0.1323,
+    "accuracy": 0.9757,
+    "precision": 0.9965,
+    "recall": 0.9547,
+    "f1": 0.9751,
+    "fpr": 0.0033
+  },
+  "id2label": {
+    "0": "BENIGN",
+    "1": "MALICIOUS"
+  },
+  "label2id": {
+    "BENIGN": 0,
+    "MALICIOUS": 1
+  }
+}

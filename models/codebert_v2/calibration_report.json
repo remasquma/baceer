@@ -1,0 +1,950 @@
+{
+  "calibration_set": {
+    "source": "/home/remas/Desktop/shera/baseera_sec_share/baseera_sec_clean/data/lightgbm_v3/splits/val_v3.jsonl",
+    "total_samples": 2705,
+    "labels": {
+      "1": 2005,
+      "0": 700
+    }
+  },
+  "threshold_sweep_calibration": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.854,
+      "precision": 0.8904,
+      "recall": 0.9157,
+      "fpr": 0.3229,
+      "f1": 0.9029,
+      "tp": 1836,
+      "tn": 474,
+      "fp": 226,
+      "fn": 169,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1115,
+          "recall": 0.8731
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 126,
+          "recall": 0.9844
+        }
+      }
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8495,
+      "precision": 0.8905,
+      "recall": 0.9087,
+      "fpr": 0.32,
+      "f1": 0.8995,
+      "tp": 1822,
+      "tn": 476,
+      "fp": 224,
+      "fn": 183,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1102,
+          "recall": 0.863
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.847,
+      "precision": 0.8905,
+      "recall": 0.9047,
+      "fpr": 0.3186,
+      "f1": 0.8976,
+      "tp": 1814,
+      "tn": 477,
+      "fp": 223,
+      "fn": 191,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1094,
+          "recall": 0.8567
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.844,
+      "precision": 0.8901,
+      "recall": 0.9007,
+      "fpr": 0.3186,
+      "f1": 0.8954,
+      "tp": 1806,
+      "tn": 477,
+      "fp": 223,
+      "fn": 199,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1086,
+          "recall": 0.8504
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.8418,
+      "precision": 0.8898,
+      "recall": 0.8978,
+      "fpr": 0.3186,
+      "f1": 0.8937,
+      "tp": 1800,
+      "tn": 477,
+      "fp": 223,
+      "fn": 205,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1080,
+          "recall": 0.8457
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.8414,
+      "precision": 0.8901,
+      "recall": 0.8968,
+      "fpr": 0.3171,
+      "f1": 0.8934,
+      "tp": 1798,
+      "tn": 478,
+      "fp": 222,
+      "fn": 207,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1078,
+          "recall": 0.8442
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 44,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.8381,
+      "precision": 0.8896,
+      "recall": 0.8923,
+      "fpr": 0.3171,
+      "f1": 0.8909,
+      "tp": 1789,
+      "tn": 478,
+      "fp": 222,
+      "fn": 216,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1070,
+          "recall": 0.8379
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.98,
+      "accuracy": 0.8311,
+      "precision": 0.8897,
+      "recall": 0.8813,
+      "fpr": 0.3129,
+      "f1": 0.8855,
+      "tp": 1767,
+      "tn": 481,
+      "fp": 219,
+      "fn": 238,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 1048,
+          "recall": 0.8207
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 26,
+          "recall": 0.963
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 27,
+          "recall": 0.931
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 498,
+          "recall": 0.996
+        },
+        "xss": {
+          "total": 128,
+          "detected": 125,
+          "recall": 0.9766
+        }
+      }
+    },
+    {
+      "threshold": 0.99,
+      "accuracy": 0.7937,
+      "precision": 0.8859,
+      "recall": 0.8284,
+      "fpr": 0.3057,
+      "f1": 0.8562,
+      "tp": 1661,
+      "tn": 486,
+      "fp": 214,
+      "fn": 344,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 950,
+          "recall": 0.7439
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 21,
+          "recall": 0.7778
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 26,
+          "recall": 0.8966
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 497,
+          "recall": 0.994
+        },
+        "xss": {
+          "total": 128,
+          "detected": 124,
+          "recall": 0.9688
+        }
+      }
+    },
+    {
+      "threshold": 0.995,
+      "accuracy": 0.742,
+      "precision": 0.8842,
+      "recall": 0.7501,
+      "fpr": 0.2814,
+      "f1": 0.8117,
+      "tp": 1504,
+      "tn": 503,
+      "fp": 197,
+      "fn": 501,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 800,
+          "recall": 0.6265
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 20,
+          "recall": 0.7407
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 26,
+          "recall": 0.8966
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 495,
+          "recall": 0.99
+        },
+        "xss": {
+          "total": 128,
+          "detected": 120,
+          "recall": 0.9375
+        }
+      }
+    },
+    {
+      "threshold": 0.999,
+      "accuracy": 0.7139,
+      "precision": 0.8888,
+      "recall": 0.7017,
+      "fpr": 0.2514,
+      "f1": 0.7843,
+      "tp": 1407,
+      "tn": 524,
+      "fp": 176,
+      "fn": 598,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 708,
+          "recall": 0.5544
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 20,
+          "recall": 0.7407
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 25,
+          "recall": 0.8621
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 495,
+          "recall": 0.99
+        },
+        "xss": {
+          "total": 128,
+          "detected": 116,
+          "recall": 0.9062
+        }
+      }
+    },
+    {
+      "threshold": 0.9995,
+      "accuracy": 0.7083,
+      "precision": 0.8878,
+      "recall": 0.6943,
+      "fpr": 0.2514,
+      "f1": 0.7792,
+      "tp": 1392,
+      "tn": 524,
+      "fp": 176,
+      "fn": 613,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 694,
+          "recall": 0.5435
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 20,
+          "recall": 0.7407
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 25,
+          "recall": 0.8621
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 494,
+          "recall": 0.988
+        },
+        "xss": {
+          "total": 128,
+          "detected": 116,
+          "recall": 0.9062
+        }
+      }
+    },
+    {
+      "threshold": 0.9999,
+      "accuracy": 0.6935,
+      "precision": 0.9044,
+      "recall": 0.6559,
+      "fpr": 0.1986,
+      "f1": 0.7603,
+      "tp": 1315,
+      "tn": 561,
+      "fp": 139,
+      "fn": 690,
+      "category_recalls": {
+        "anomalous_request": {
+          "total": 1277,
+          "detected": 629,
+          "recall": 0.4926
+        },
+        "cmdi": {
+          "total": 27,
+          "detected": 20,
+          "recall": 0.7407
+        },
+        "path-traversal": {
+          "total": 44,
+          "detected": 43,
+          "recall": 0.9773
+        },
+        "path_traversal": {
+          "total": 29,
+          "detected": 21,
+          "recall": 0.7241
+        },
+        "sqli": {
+          "total": 500,
+          "detected": 489,
+          "recall": 0.978
+        },
+        "xss": {
+          "total": 128,
+          "detected": 113,
+          "recall": 0.8828
+        }
+      }
+    }
+  ],
+  "selected_threshold": 0.7,
+  "calibration_metrics_at_selected": {
+    "threshold": 0.7,
+    "accuracy": 0.847,
+    "precision": 0.8905,
+    "recall": 0.9047,
+    "fpr": 0.3186,
+    "f1": 0.8976,
+    "tp": 1814,
+    "tn": 477,
+    "fp": 223,
+    "fn": 191,
+    "category_recalls": {
+      "anomalous_request": {
+        "total": 1277,
+        "detected": 1094,
+        "recall": 0.8567
+      },
+      "cmdi": {
+        "total": 27,
+        "detected": 26,
+        "recall": 0.963
+      },
+      "path-traversal": {
+        "total": 44,
+        "detected": 44,
+        "recall": 1.0
+      },
+      "path_traversal": {
+        "total": 29,
+        "detected": 27,
+        "recall": 0.931
+      },
+      "sqli": {
+        "total": 500,
+        "detected": 498,
+        "recall": 0.996
+      },
+      "xss": {
+        "total": 128,
+        "detected": 125,
+        "recall": 0.9766
+      }
+    }
+  },
+  "untouched_benchmark_verification": {
+    "benchmark_path": "/home/remas/Desktop/shera/baseera_sec_share/baseera_sec_clean/data/codebert_evaluation/codebert_benchmark_dataset.json",
+    "default_threshold_0_50": {
+      "threshold": 0.5,
+      "accuracy": 0.6889,
+      "precision": 0.6087,
+      "recall": 0.9767,
+      "fpr": 0.5745,
+      "f1": 0.75,
+      "tp": 42,
+      "tn": 20,
+      "fp": 27,
+      "fn": 1,
+      "category_recalls": {
+        "buffer_overflow": {
+          "total": 2,
+          "detected": 2,
+          "recall": 1.0
+        },
+        "cmdi": {
+          "total": 11,
+          "detected": 11,
+          "recall": 1.0
+        },
+        "code_eval": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "crypto": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "deserialization": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "format_string": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 8,
+          "detected": 8,
+          "recall": 1.0
+        },
+        "sqli": {
+          "total": 12,
+          "detected": 12,
+          "recall": 1.0
+        },
+        "use_after_free": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 5,
+          "detected": 5,
+          "recall": 1.0
+        }
+      }
+    },
+    "calibrated_threshold": {
+      "threshold": 0.7,
+      "accuracy": 0.6889,
+      "precision": 0.6087,
+      "recall": 0.9767,
+      "fpr": 0.5745,
+      "f1": 0.75,
+      "tp": 42,
+      "tn": 20,
+      "fp": 27,
+      "fn": 1,
+      "category_recalls": {
+        "buffer_overflow": {
+          "total": 2,
+          "detected": 2,
+          "recall": 1.0
+        },
+        "cmdi": {
+          "total": 11,
+          "detected": 11,
+          "recall": 1.0
+        },
+        "code_eval": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "crypto": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "deserialization": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "format_string": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 8,
+          "detected": 8,
+          "recall": 1.0
+        },
+        "sqli": {
+          "total": 12,
+          "detected": 12,
+          "recall": 1.0
+        },
+        "use_after_free": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 5,
+          "detected": 5,
+          "recall": 1.0
+        }
+      }
+    },
+    "modality_breakdown_default": {
+      "injection_payloads": {
+        "threshold": 0.5,
+        "accuracy": 0.86,
+        "precision": 0.7812,
+        "recall": 1.0,
+        "fpr": 0.28,
+        "f1": 0.8772,
+        "tp": 25,
+        "tn": 18,
+        "fp": 7,
+        "fn": 0,
+        "category_recalls": {
+          "cmdi": {
+            "total": 7,
+            "detected": 7,
+            "recall": 1.0
+          },
+          "path_traversal": {
+            "total": 5,
+            "detected": 5,
+            "recall": 1.0
+          },
+          "sqli": {
+            "total": 8,
+            "detected": 8,
+            "recall": 1.0
+          },
+          "xss": {
+            "total": 5,
+            "detected": 5,
+            "recall": 1.0
+          }
+        }
+      },
+      "source_code": {
+        "threshold": 0.5,
+        "accuracy": 0.475,
+        "precision": 0.4595,
+        "recall": 0.9444,
+        "fpr": 0.9091,
+        "f1": 0.6182,
+        "tp": 17,
+        "tn": 2,
+        "fp": 20,
+        "fn": 1,
+        "category_recalls": {
+          "buffer_overflow": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          },
+          "cmdi": {
+            "total": 4,
+            "detected": 4,
+            "recall": 1.0
+          },
+          "code_eval": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "crypto": {
+            "total": 1,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "deserialization": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "format_string": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "path_traversal": {
+            "total": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "sqli": {
+            "total": 4,
+            "detected": 4,
+            "recall": 1.0
+          },
+          "use_after_free": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "modality_breakdown_calibrated": {
+      "injection_payloads": {
+        "threshold": 0.7,
+        "accuracy": 0.86,
+        "precision": 0.7812,
+        "recall": 1.0,
+        "fpr": 0.28,
+        "f1": 0.8772,
+        "tp": 25,
+        "tn": 18,
+        "fp": 7,
+        "fn": 0,
+        "category_recalls": {
+          "cmdi": {
+            "total": 7,
+            "detected": 7,
+            "recall": 1.0
+          },
+          "path_traversal": {
+            "total": 5,
+            "detected": 5,
+            "recall": 1.0
+          },
+          "sqli": {
+            "total": 8,
+            "detected": 8,
+            "recall": 1.0
+          },
+          "xss": {
+            "total": 5,
+            "detected": 5,
+            "recall": 1.0
+          }
+        }
+      },
+      "source_code": {
+        "threshold": 0.7,
+        "accuracy": 0.475,
+        "precision": 0.4595,
+        "recall": 0.9444,
+        "fpr": 0.9091,
+        "f1": 0.6182,
+        "tp": 17,
+        "tn": 2,
+        "fp": 20,
+        "fn": 1,
+        "category_recalls": {
+          "buffer_overflow": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          },
+          "cmdi": {
+            "total": 4,
+            "detected": 4,
+            "recall": 1.0
+          },
+          "code_eval": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "crypto": {
+            "total": 1,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "deserialization": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "format_string": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "path_traversal": {
+            "total": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "sqli": {
+            "total": 4,
+            "detected": 4,
+            "recall": 1.0
+          },
+          "use_after_free": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          }
+        }
+      }
+    }
+  }
+}

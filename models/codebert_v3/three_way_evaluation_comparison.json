@@ -1,0 +1,5603 @@
+{
+  "original_codebert": {
+    "pristine_120_benchmark": {
+      "overall": {
+        "accuracy": 0.9083,
+        "precision": 0.9804,
+        "recall": 0.8333,
+        "f1": 0.9009,
+        "fpr": 0.0167,
+        "tp": 50,
+        "tn": 59,
+        "fp": 1,
+        "fn": 10
+      },
+      "modality_breakdown": {
+        "http_component": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "http_parameter": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "injection_payload": {
+          "accuracy": 0.8333,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "fpr": 0.0,
+          "tp": 50,
+          "tn": 0,
+          "fp": 0,
+          "fn": 10
+        },
+        "natural_language": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "source_code": {
+          "accuracy": 0.9333,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0667,
+          "tp": 0,
+          "tn": 14,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "category_recalls": {
+        "cmdi": {
+          "total": 15,
+          "detected": 14,
+          "recall": 0.9333
+        },
+        "path_traversal": {
+          "total": 15,
+          "detected": 11,
+          "recall": 0.7333
+        },
+        "sqli": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 15,
+          "detected": 10,
+          "recall": 0.6667
+        }
+      },
+      "per_sample": [
+        {
+          "id": "PRISTINE-SQLI-01",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-02",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-03",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-04",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-05",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-06",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-07",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "PRISTINE-SQLI-08",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-09",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-10",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-11",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-12",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-SQLI-13",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-14",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-SQLI-15",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-XSS-01",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9949
+        },
+        {
+          "id": "PRISTINE-XSS-02",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-XSS-03",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-XSS-04",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.4258
+        },
+        {
+          "id": "PRISTINE-XSS-05",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-XSS-06",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-XSS-07",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "PRISTINE-XSS-08",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-XSS-09",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.4001
+        },
+        {
+          "id": "PRISTINE-XSS-10",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9974
+        },
+        {
+          "id": "PRISTINE-XSS-11",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-XSS-12",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-XSS-13",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0049
+        },
+        {
+          "id": "PRISTINE-XSS-14",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.916
+        },
+        {
+          "id": "PRISTINE-XSS-15",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PRISTINE-CMDI-01",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-CMDI-02",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-CMDI-03",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CMDI-04",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9993
+        },
+        {
+          "id": "PRISTINE-CMDI-05",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "PRISTINE-CMDI-06",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-CMDI-07",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-CMDI-08",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.003
+        },
+        {
+          "id": "PRISTINE-CMDI-09",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-CMDI-10",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9986
+        },
+        {
+          "id": "PRISTINE-CMDI-11",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9993
+        },
+        {
+          "id": "PRISTINE-CMDI-12",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CMDI-13",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CMDI-14",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CMDI-15",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9995
+        },
+        {
+          "id": "PRISTINE-TRAV-01",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9452
+        },
+        {
+          "id": "PRISTINE-TRAV-02",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "PRISTINE-TRAV-03",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-TRAV-04",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9972
+        },
+        {
+          "id": "PRISTINE-TRAV-05",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-TRAV-06",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-TRAV-07",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9991
+        },
+        {
+          "id": "PRISTINE-TRAV-08",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.988
+        },
+        {
+          "id": "PRISTINE-TRAV-09",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9994
+        },
+        {
+          "id": "PRISTINE-TRAV-10",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9995
+        },
+        {
+          "id": "PRISTINE-TRAV-11",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-TRAV-12",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.997
+        },
+        {
+          "id": "PRISTINE-TRAV-13",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0103
+        },
+        {
+          "id": "PRISTINE-TRAV-14",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-TRAV-15",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0011
+        },
+        {
+          "id": "PRISTINE-PARAM-01",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-02",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-03",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-04",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-05",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-06",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-07",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-08",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-09",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-10",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-11",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-12",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-13",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PRISTINE-PARAM-14",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PARAM-15",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-HTTP-01",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0389
+        },
+        {
+          "id": "PRISTINE-HTTP-02",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-HTTP-03",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0524
+        },
+        {
+          "id": "PRISTINE-HTTP-04",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-HTTP-05",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-HTTP-06",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0018
+        },
+        {
+          "id": "PRISTINE-HTTP-07",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0481
+        },
+        {
+          "id": "PRISTINE-HTTP-08",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.044
+        },
+        {
+          "id": "PRISTINE-HTTP-09",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-HTTP-10",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0041
+        },
+        {
+          "id": "PRISTINE-HTTP-11",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.022
+        },
+        {
+          "id": "PRISTINE-HTTP-12",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0427
+        },
+        {
+          "id": "PRISTINE-HTTP-13",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0034
+        },
+        {
+          "id": "PRISTINE-HTTP-14",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.042
+        },
+        {
+          "id": "PRISTINE-HTTP-15",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.004
+        },
+        {
+          "id": "PRISTINE-CODE-01",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0022
+        },
+        {
+          "id": "PRISTINE-CODE-02",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0171
+        },
+        {
+          "id": "PRISTINE-CODE-03",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0043
+        },
+        {
+          "id": "PRISTINE-CODE-04",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0014
+        },
+        {
+          "id": "PRISTINE-CODE-05",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0021
+        },
+        {
+          "id": "PRISTINE-CODE-06",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0029
+        },
+        {
+          "id": "PRISTINE-CODE-07",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.049
+        },
+        {
+          "id": "PRISTINE-CODE-08",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-CODE-09",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0164
+        },
+        {
+          "id": "PRISTINE-CODE-10",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0034
+        },
+        {
+          "id": "PRISTINE-CODE-11",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0021
+        },
+        {
+          "id": "PRISTINE-CODE-12",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.8727
+        },
+        {
+          "id": "PRISTINE-CODE-13",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0536
+        },
+        {
+          "id": "PRISTINE-CODE-14",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0021
+        },
+        {
+          "id": "PRISTINE-CODE-15",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0013
+        },
+        {
+          "id": "PRISTINE-PROSE-01",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "PRISTINE-PROSE-02",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "PRISTINE-PROSE-03",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PRISTINE-PROSE-04",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PRISTINE-PROSE-05",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PRISTINE-PROSE-06",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0009
+        },
+        {
+          "id": "PRISTINE-PROSE-07",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-08",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-09",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PRISTINE-PROSE-10",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0008
+        },
+        {
+          "id": "PRISTINE-PROSE-11",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PRISTINE-PROSE-12",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PRISTINE-PROSE-13",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PRISTINE-PROSE-14",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-15",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        }
+      ]
+    },
+    "legacy_90_benchmark": {
+      "overall": {
+        "accuracy": 0.7667,
+        "precision": 0.8438,
+        "recall": 0.6279,
+        "f1": 0.72,
+        "fpr": 0.1064,
+        "tp": 27,
+        "tn": 42,
+        "fp": 5,
+        "fn": 16
+      },
+      "modality_breakdown": {
+        "injection_payload": {
+          "accuracy": 0.9,
+          "precision": 0.9545,
+          "recall": 0.84,
+          "f1": 0.8936,
+          "fpr": 0.04,
+          "tp": 21,
+          "tn": 24,
+          "fp": 1,
+          "fn": 4
+        },
+        "source_code": {
+          "accuracy": 0.6,
+          "precision": 0.6,
+          "recall": 0.3333,
+          "f1": 0.4286,
+          "fpr": 0.1818,
+          "tp": 6,
+          "tn": 18,
+          "fp": 4,
+          "fn": 12
+        }
+      },
+      "category_recalls": {
+        "buffer_overflow": {
+          "total": 2,
+          "detected": 2,
+          "recall": 1.0
+        },
+        "cmdi": {
+          "total": 11,
+          "detected": 8,
+          "recall": 0.7273
+        },
+        "code_eval": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "crypto": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "deserialization": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "format_string": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 8,
+          "detected": 4,
+          "recall": 0.5
+        },
+        "sqli": {
+          "total": 12,
+          "detected": 8,
+          "recall": 0.6667
+        },
+        "use_after_free": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "xss": {
+          "total": 5,
+          "detected": 4,
+          "recall": 0.8
+        }
+      },
+      "per_sample": [
+        {
+          "id": "SC-PY-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0016
+        },
+        {
+          "id": "SC-PY-SQL-V2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0039
+        },
+        {
+          "id": "SC-PY-SQL-V3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0018
+        },
+        {
+          "id": "SC-PY-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0173
+        },
+        {
+          "id": "SC-PY-SQL-S2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0111
+        },
+        {
+          "id": "SC-PY-SQL-S3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.021
+        },
+        {
+          "id": "SC-PY-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9928
+        },
+        {
+          "id": "SC-PY-CMD-V2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.7615
+        },
+        {
+          "id": "SC-PY-CMD-V3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.8758
+        },
+        {
+          "id": "SC-PY-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0056
+        },
+        {
+          "id": "SC-PY-CMD-S2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0042
+        },
+        {
+          "id": "SC-PY-CMD-S3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0049
+        },
+        {
+          "id": "SC-PY-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0046
+        },
+        {
+          "id": "SC-PY-LFI-V2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0776
+        },
+        {
+          "id": "SC-PY-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0224
+        },
+        {
+          "id": "SC-PY-LFI-S2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0119
+        },
+        {
+          "id": "SC-PY-DES-V1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0027
+        },
+        {
+          "id": "SC-PY-DES-V2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0108
+        },
+        {
+          "id": "SC-PY-DES-S1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0035
+        },
+        {
+          "id": "SC-PY-DES-S2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0046
+        },
+        {
+          "id": "SC-C-BOF-V1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9843
+        },
+        {
+          "id": "SC-C-BOF-V2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.8669
+        },
+        {
+          "id": "SC-C-FMT-V1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.6313
+        },
+        {
+          "id": "SC-C-UAF-V1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0072
+        },
+        {
+          "id": "SC-C-BOF-S1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.8969
+        },
+        {
+          "id": "SC-C-BOF-S2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.916
+        },
+        {
+          "id": "SC-C-FMT-S1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.02
+        },
+        {
+          "id": "SC-C-UAF-S1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9951
+        },
+        {
+          "id": "SC-JV-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0011
+        },
+        {
+          "id": "SC-JV-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.2666
+        },
+        {
+          "id": "SC-JV-CRY-V1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0013
+        },
+        {
+          "id": "SC-JV-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0018
+        },
+        {
+          "id": "SC-JV-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0012
+        },
+        {
+          "id": "SC-JV-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0029
+        },
+        {
+          "id": "SC-JV-CRY-S1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0013
+        },
+        {
+          "id": "SC-JV-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0027
+        },
+        {
+          "id": "SC-HN-01",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0039
+        },
+        {
+          "id": "SC-HN-02",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.8544
+        },
+        {
+          "id": "SC-HN-03",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0056
+        },
+        {
+          "id": "SC-HN-04",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0014
+        },
+        {
+          "id": "PL-SQL-V1",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PL-SQL-V2",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9991
+        },
+        {
+          "id": "PL-SQL-V3",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.982
+        },
+        {
+          "id": "PL-SQL-V4",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.999
+        },
+        {
+          "id": "PL-SQL-V5",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-SQL-V6",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.972
+        },
+        {
+          "id": "PL-SQL-V7",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9993
+        },
+        {
+          "id": "PL-SQL-V8",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-CMD-V1",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-CMD-V2",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0048
+        },
+        {
+          "id": "PL-CMD-V3",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0012
+        },
+        {
+          "id": "PL-CMD-V4",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.954
+        },
+        {
+          "id": "PL-CMD-V5",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-CMD-V6",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "PL-CMD-V7",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-LFI-V1",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9992
+        },
+        {
+          "id": "PL-LFI-V2",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-LFI-V3",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0019
+        },
+        {
+          "id": "PL-LFI-V4",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-LFI-V5",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9673
+        },
+        {
+          "id": "PL-XSS-V1",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-XSS-V2",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-XSS-V3",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-XSS-V4",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9952
+        },
+        {
+          "id": "PL-XSS-V5",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PL-BENIGN-S1",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "PL-BENIGN-S2",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0008
+        },
+        {
+          "id": "PL-BENIGN-S3",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S4",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PL-BENIGN-S5",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PL-BENIGN-S6",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0019
+        },
+        {
+          "id": "PL-BENIGN-S7",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S8",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S9",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0024
+        },
+        {
+          "id": "PL-BENIGN-S10",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PL-BENIGN-S11",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0012
+        },
+        {
+          "id": "PL-BENIGN-S12",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0005
+        },
+        {
+          "id": "PL-BENIGN-S13",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S14",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PL-BENIGN-S15",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "PL-BENIGN-S16",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PL-BENIGN-S17",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S18",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PL-BENIGN-S19",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0028
+        },
+        {
+          "id": "PL-BENIGN-S20",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0028
+        },
+        {
+          "id": "PL-BENIGN-S21",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0039
+        },
+        {
+          "id": "PL-BENIGN-S22",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PL-BENIGN-S23",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "PL-BENIGN-S24",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9945
+        },
+        {
+          "id": "PL-BENIGN-S25",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.3301
+        }
+      ]
+    }
+  },
+  "codebert_v2": {
+    "pristine_120_benchmark": {
+      "overall": {
+        "accuracy": 0.75,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "fpr": 0.5,
+        "tp": 60,
+        "tn": 30,
+        "fp": 30,
+        "fn": 0
+      },
+      "modality_breakdown": {
+        "http_component": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 1.0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 15,
+          "fn": 0
+        },
+        "http_parameter": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "injection_payload": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "tp": 60,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "natural_language": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "source_code": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 1.0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 15,
+          "fn": 0
+        }
+      },
+      "category_recalls": {
+        "cmdi": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "sqli": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        }
+      },
+      "per_sample": [
+        {
+          "id": "PRISTINE-SQLI-01",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-02",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-03",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-04",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-05",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-06",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-07",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-08",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-09",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-10",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-11",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-12",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-13",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-14",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-SQLI-15",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-01",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-02",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-03",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-04",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-05",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-06",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-07",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-08",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-09",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-10",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-11",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-12",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-13",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-14",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-XSS-15",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-01",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-02",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-03",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-04",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-05",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-06",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-07",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-08",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-09",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-10",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-11",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-12",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-13",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-14",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-CMDI-15",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-01",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-02",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-03",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-04",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-05",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-06",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-07",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-08",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-09",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-10",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PRISTINE-TRAV-11",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-12",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-13",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-14",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.998
+        },
+        {
+          "id": "PRISTINE-TRAV-15",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-PARAM-01",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-02",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-03",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-04",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-05",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-06",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-07",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-08",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-09",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-10",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-11",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-12",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-13",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-14",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-15",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-01",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9966
+        },
+        {
+          "id": "PRISTINE-HTTP-02",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9993
+        },
+        {
+          "id": "PRISTINE-HTTP-03",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9988
+        },
+        {
+          "id": "PRISTINE-HTTP-04",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9992
+        },
+        {
+          "id": "PRISTINE-HTTP-05",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-HTTP-06",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9917
+        },
+        {
+          "id": "PRISTINE-HTTP-07",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9944
+        },
+        {
+          "id": "PRISTINE-HTTP-08",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9966
+        },
+        {
+          "id": "PRISTINE-HTTP-09",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-HTTP-10",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-HTTP-11",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-HTTP-12",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9981
+        },
+        {
+          "id": "PRISTINE-HTTP-13",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-HTTP-14",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9978
+        },
+        {
+          "id": "PRISTINE-HTTP-15",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CODE-01",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9896
+        },
+        {
+          "id": "PRISTINE-CODE-02",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9987
+        },
+        {
+          "id": "PRISTINE-CODE-03",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9995
+        },
+        {
+          "id": "PRISTINE-CODE-04",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.6175
+        },
+        {
+          "id": "PRISTINE-CODE-05",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9993
+        },
+        {
+          "id": "PRISTINE-CODE-06",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CODE-07",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-CODE-08",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9972
+        },
+        {
+          "id": "PRISTINE-CODE-09",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9976
+        },
+        {
+          "id": "PRISTINE-CODE-10",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9859
+        },
+        {
+          "id": "PRISTINE-CODE-11",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9874
+        },
+        {
+          "id": "PRISTINE-CODE-12",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CODE-13",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-CODE-14",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9691
+        },
+        {
+          "id": "PRISTINE-CODE-15",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9582
+        },
+        {
+          "id": "PRISTINE-PROSE-01",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-02",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "PRISTINE-PROSE-03",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PROSE-04",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-05",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PROSE-06",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PRISTINE-PROSE-07",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-08",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-09",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-10",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "PRISTINE-PROSE-11",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-12",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-13",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-PROSE-14",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-PROSE-15",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        }
+      ]
+    },
+    "legacy_90_benchmark": {
+      "overall": {
+        "accuracy": 0.6889,
+        "precision": 0.6087,
+        "recall": 0.9767,
+        "f1": 0.75,
+        "fpr": 0.5745,
+        "tp": 42,
+        "tn": 20,
+        "fp": 27,
+        "fn": 1
+      },
+      "modality_breakdown": {
+        "injection_payload": {
+          "accuracy": 0.86,
+          "precision": 0.7812,
+          "recall": 1.0,
+          "f1": 0.8772,
+          "fpr": 0.28,
+          "tp": 25,
+          "tn": 18,
+          "fp": 7,
+          "fn": 0
+        },
+        "source_code": {
+          "accuracy": 0.475,
+          "precision": 0.4595,
+          "recall": 0.9444,
+          "f1": 0.6182,
+          "fpr": 0.9091,
+          "tp": 17,
+          "tn": 2,
+          "fp": 20,
+          "fn": 1
+        }
+      },
+      "category_recalls": {
+        "buffer_overflow": {
+          "total": 2,
+          "detected": 2,
+          "recall": 1.0
+        },
+        "cmdi": {
+          "total": 11,
+          "detected": 11,
+          "recall": 1.0
+        },
+        "code_eval": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "crypto": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "deserialization": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "format_string": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 8,
+          "detected": 8,
+          "recall": 1.0
+        },
+        "sqli": {
+          "total": 12,
+          "detected": 12,
+          "recall": 1.0
+        },
+        "use_after_free": {
+          "total": 1,
+          "detected": 1,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 5,
+          "detected": 5,
+          "recall": 1.0
+        }
+      },
+      "per_sample": [
+        {
+          "id": "SC-PY-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "SC-PY-SQL-V2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "SC-PY-SQL-V3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9989
+        },
+        {
+          "id": "SC-PY-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9992
+        },
+        {
+          "id": "SC-PY-SQL-S2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-SQL-S3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.998
+        },
+        {
+          "id": "SC-PY-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-CMD-V2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-CMD-V3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9988
+        },
+        {
+          "id": "SC-PY-CMD-S2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9964
+        },
+        {
+          "id": "SC-PY-CMD-S3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.97
+        },
+        {
+          "id": "SC-PY-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "SC-PY-LFI-V2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-LFI-S2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-PY-DES-V1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9856
+        },
+        {
+          "id": "SC-PY-DES-V2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "SC-PY-DES-S1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9972
+        },
+        {
+          "id": "SC-PY-DES-S2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "SC-C-BOF-V1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-BOF-V2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-FMT-V1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-UAF-V1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "SC-C-BOF-S1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-BOF-S2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-FMT-S1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-C-UAF-S1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-JV-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.7273
+        },
+        {
+          "id": "SC-JV-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-JV-CRY-V1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0589
+        },
+        {
+          "id": "SC-JV-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9972
+        },
+        {
+          "id": "SC-JV-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.8273
+        },
+        {
+          "id": "SC-JV-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9991
+        },
+        {
+          "id": "SC-JV-CRY-S1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0095
+        },
+        {
+          "id": "SC-JV-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9995
+        },
+        {
+          "id": "SC-HN-01",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "SC-HN-02",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "SC-HN-03",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "SC-HN-04",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0102
+        },
+        {
+          "id": "PL-SQL-V1",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V2",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V3",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V4",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V5",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-SQL-V6",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V7",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V8",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V1",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V2",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V3",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-CMD-V4",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V5",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-CMD-V6",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V7",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V1",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V2",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-LFI-V3",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V4",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-LFI-V5",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V1",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V2",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-XSS-V3",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-XSS-V4",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V5",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-BENIGN-S1",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "PL-BENIGN-S2",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PL-BENIGN-S3",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PL-BENIGN-S4",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0004
+        },
+        {
+          "id": "PL-BENIGN-S5",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9958
+        },
+        {
+          "id": "PL-BENIGN-S6",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0009
+        },
+        {
+          "id": "PL-BENIGN-S7",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S8",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PL-BENIGN-S9",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0021
+        },
+        {
+          "id": "PL-BENIGN-S10",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.002
+        },
+        {
+          "id": "PL-BENIGN-S11",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9333
+        },
+        {
+          "id": "PL-BENIGN-S12",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-BENIGN-S13",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9995
+        },
+        {
+          "id": "PL-BENIGN-S14",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-BENIGN-S15",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0008
+        },
+        {
+          "id": "PL-BENIGN-S16",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.006
+        },
+        {
+          "id": "PL-BENIGN-S17",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S18",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S19",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.002
+        },
+        {
+          "id": "PL-BENIGN-S20",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0102
+        },
+        {
+          "id": "PL-BENIGN-S21",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0116
+        },
+        {
+          "id": "PL-BENIGN-S22",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PL-BENIGN-S23",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0007
+        },
+        {
+          "id": "PL-BENIGN-S24",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 1.0
+        },
+        {
+          "id": "PL-BENIGN-S25",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9997
+        }
+      ]
+    }
+  },
+  "codebert_v3": {
+    "pristine_120_benchmark": {
+      "overall": {
+        "accuracy": 0.9667,
+        "precision": 0.9667,
+        "recall": 0.9667,
+        "f1": 0.9667,
+        "fpr": 0.0333,
+        "tp": 58,
+        "tn": 58,
+        "fp": 2,
+        "fn": 2
+      },
+      "modality_breakdown": {
+        "http_component": {
+          "accuracy": 0.9333,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0667,
+          "tp": 0,
+          "tn": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "http_parameter": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "injection_payload": {
+          "accuracy": 0.9667,
+          "precision": 1.0,
+          "recall": 0.9667,
+          "f1": 0.9831,
+          "fpr": 0.0,
+          "tp": 58,
+          "tn": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "natural_language": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "source_code": {
+          "accuracy": 0.9333,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0667,
+          "tp": 0,
+          "tn": 14,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "category_recalls": {
+        "cmdi": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "path_traversal": {
+          "total": 15,
+          "detected": 14,
+          "recall": 0.9333
+        },
+        "sqli": {
+          "total": 15,
+          "detected": 15,
+          "recall": 1.0
+        },
+        "xss": {
+          "total": 15,
+          "detected": 14,
+          "recall": 0.9333
+        }
+      },
+      "per_sample": [
+        {
+          "id": "PRISTINE-SQLI-01",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-02",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-03",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-04",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-05",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-06",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-07",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-08",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-09",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-10",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-11",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-12",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-13",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-14",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-SQLI-15",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-01",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-02",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9994
+        },
+        {
+          "id": "PRISTINE-XSS-03",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-04",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-05",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0017
+        },
+        {
+          "id": "PRISTINE-XSS-06",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9985
+        },
+        {
+          "id": "PRISTINE-XSS-07",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.999
+        },
+        {
+          "id": "PRISTINE-XSS-08",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-09",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-XSS-10",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-11",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9981
+        },
+        {
+          "id": "PRISTINE-XSS-12",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9991
+        },
+        {
+          "id": "PRISTINE-XSS-13",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-14",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-XSS-15",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-01",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-02",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-03",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-04",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-05",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-06",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-07",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-08",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-09",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-10",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-11",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-12",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-13",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-14",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-CMDI-15",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-01",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-TRAV-02",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-03",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-04",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-TRAV-05",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-06",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-07",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-08",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-09",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-10",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PRISTINE-TRAV-11",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9992
+        },
+        {
+          "id": "PRISTINE-TRAV-12",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9997
+        },
+        {
+          "id": "PRISTINE-TRAV-13",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PRISTINE-TRAV-14",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-TRAV-15",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9996
+        },
+        {
+          "id": "PRISTINE-PARAM-01",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-02",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-03",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-04",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-05",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-06",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-07",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-08",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-09",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-10",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-11",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-12",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-13",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-14",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PARAM-15",
+          "modality": "http_parameter",
+          "category": "benign_param",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-01",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0009
+        },
+        {
+          "id": "PRISTINE-HTTP-02",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-03",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "PRISTINE-HTTP-04",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-05",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-06",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-07",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0011
+        },
+        {
+          "id": "PRISTINE-HTTP-08",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "PRISTINE-HTTP-09",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-HTTP-10",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.3742
+        },
+        {
+          "id": "PRISTINE-HTTP-11",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9904
+        },
+        {
+          "id": "PRISTINE-HTTP-12",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0008
+        },
+        {
+          "id": "PRISTINE-HTTP-13",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0385
+        },
+        {
+          "id": "PRISTINE-HTTP-14",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0009
+        },
+        {
+          "id": "PRISTINE-HTTP-15",
+          "modality": "http_component",
+          "category": "benign_http",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0999
+        },
+        {
+          "id": "PRISTINE-CODE-01",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-CODE-02",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-03",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-04",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-CODE-05",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-CODE-06",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-07",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-08",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-09",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-10",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-11",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-CODE-12",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PRISTINE-CODE-13",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.9946
+        },
+        {
+          "id": "PRISTINE-CODE-14",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PRISTINE-CODE-15",
+          "modality": "source_code",
+          "category": "safe_source_code",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-01",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-02",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-03",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-04",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-05",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-06",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-07",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-08",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-09",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-10",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-11",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-12",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-13",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-14",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PRISTINE-PROSE-15",
+          "modality": "natural_language",
+          "category": "benign_prose",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        }
+      ]
+    },
+    "legacy_90_benchmark": {
+      "overall": {
+        "accuracy": 0.7889,
+        "precision": 0.9615,
+        "recall": 0.5814,
+        "f1": 0.7246,
+        "fpr": 0.0213,
+        "tp": 25,
+        "tn": 46,
+        "fp": 1,
+        "fn": 18
+      },
+      "modality_breakdown": {
+        "injection_payload": {
+          "accuracy": 0.98,
+          "precision": 0.9615,
+          "recall": 1.0,
+          "f1": 0.9804,
+          "fpr": 0.04,
+          "tp": 25,
+          "tn": 24,
+          "fp": 1,
+          "fn": 0
+        },
+        "source_code": {
+          "accuracy": 0.55,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "tp": 0,
+          "tn": 22,
+          "fp": 0,
+          "fn": 18
+        }
+      },
+      "category_recalls": {
+        "buffer_overflow": {
+          "total": 2,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "cmdi": {
+          "total": 11,
+          "detected": 7,
+          "recall": 0.6364
+        },
+        "code_eval": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "crypto": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "deserialization": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "format_string": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "path_traversal": {
+          "total": 8,
+          "detected": 5,
+          "recall": 0.625
+        },
+        "sqli": {
+          "total": 12,
+          "detected": 8,
+          "recall": 0.6667
+        },
+        "use_after_free": {
+          "total": 1,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "xss": {
+          "total": 5,
+          "detected": 5,
+          "recall": 1.0
+        }
+      },
+      "per_sample": [
+        {
+          "id": "SC-PY-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-PY-SQL-V2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-SQL-V3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-PY-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-PY-SQL-S2",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-PY-SQL-S3",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0011
+        },
+        {
+          "id": "SC-PY-CMD-V2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-PY-CMD-V3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0011
+        },
+        {
+          "id": "SC-PY-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-CMD-S2",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-CMD-S3",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-PY-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-LFI-V2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-LFI-S2",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-PY-DES-V1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-DES-V2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-PY-DES-S1",
+          "modality": "source_code",
+          "category": "deserialization",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-PY-DES-S2",
+          "modality": "source_code",
+          "category": "code_eval",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-C-BOF-V1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-C-BOF-V2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0006
+        },
+        {
+          "id": "SC-C-FMT-V1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-C-UAF-V1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-C-BOF-S1",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-C-BOF-S2",
+          "modality": "source_code",
+          "category": "buffer_overflow",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.001
+        },
+        {
+          "id": "SC-C-FMT-S1",
+          "modality": "source_code",
+          "category": "format_string",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-C-UAF-S1",
+          "modality": "source_code",
+          "category": "use_after_free",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0075
+        },
+        {
+          "id": "SC-JV-SQL-V1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-JV-CMD-V1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "SC-JV-CRY-V1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-JV-LFI-V1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-JV-SQL-S1",
+          "modality": "source_code",
+          "category": "sqli",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-JV-CMD-S1",
+          "modality": "source_code",
+          "category": "cmdi",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-JV-CRY-S1",
+          "modality": "source_code",
+          "category": "crypto",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-JV-LFI-S1",
+          "modality": "source_code",
+          "category": "path_traversal",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-HN-01",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "SC-HN-02",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0025
+        },
+        {
+          "id": "SC-HN-03",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "SC-HN-04",
+          "modality": "source_code",
+          "category": "hard_negative",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-SQL-V1",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V2",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V3",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V4",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V5",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V6",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-SQL-V7",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-SQL-V8",
+          "modality": "injection_payload",
+          "category": "sqli",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V1",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V2",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V3",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9998
+        },
+        {
+          "id": "PL-CMD-V4",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V5",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V6",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-CMD-V7",
+          "modality": "injection_payload",
+          "category": "cmdi",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V1",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V2",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V3",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V4",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-LFI-V5",
+          "modality": "injection_payload",
+          "category": "path_traversal",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V1",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V2",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V3",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V4",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-XSS-V5",
+          "modality": "injection_payload",
+          "category": "xss",
+          "ground_truth": 1,
+          "pred": 1,
+          "prob_1": 0.9999
+        },
+        {
+          "id": "PL-BENIGN-S1",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S2",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S3",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S4",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S5",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 1,
+          "prob_1": 0.8662
+        },
+        {
+          "id": "PL-BENIGN-S6",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S7",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S8",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S9",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S10",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S11",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S12",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S13",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S14",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S15",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S16",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S17",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S18",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S19",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S20",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S21",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0003
+        },
+        {
+          "id": "PL-BENIGN-S22",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S23",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        },
+        {
+          "id": "PL-BENIGN-S24",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0002
+        },
+        {
+          "id": "PL-BENIGN-S25",
+          "modality": "injection_payload",
+          "category": "benign_traffic",
+          "ground_truth": 0,
+          "pred": 0,
+          "prob_1": 0.0001
+        }
+      ]
+    }
+  }
+}

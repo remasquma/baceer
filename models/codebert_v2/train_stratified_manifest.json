@@ -1,0 +1,26 @@
+{
+  "train_total": 3569,
+  "train_labels": {
+    "1": 1819,
+    "0": 1750
+  },
+  "train_categories": {
+    "cmdi": 77,
+    "sqli": 1110,
+    "benign": 1750,
+    "path-traversal": 216,
+    "xss": 416
+  },
+  "val_total": 1000,
+  "val_labels": {
+    "1": 500,
+    "0": 500
+  },
+  "val_categories": {
+    "sqli": 477,
+    "benign": 500,
+    "cmdi": 1,
+    "xss": 17,
+    "path-traversal": 5
+  }
+}

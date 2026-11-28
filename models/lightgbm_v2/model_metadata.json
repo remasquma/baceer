@@ -1,0 +1,350 @@
+{
+  "model_name": "BaseeraSec LightGBM v2 (Retrained & Calibrated)",
+  "version": "2.0.0-phase4.2",
+  "created_at": "2026-11-26T18:27:28Z",
+  "frameworks": {
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.1",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "artifacts": {
+    "model_checkpoint": {
+      "file": "lgbm_model_v2.pkl",
+      "sha256": "4bfbfb82223cb022c0c58383bcc163f4f24e0ce316867d98de1a362a6ac36929",
+      "size_bytes": 3101380,
+      "n_estimators_trained": 292,
+      "n_features_in": 30000
+    },
+    "vectorizer": {
+      "file": "tfidf_vectorizer_v2.pkl",
+      "sha256": "91bf7016885d0074e37d04615cc66590ecbbdc22295c7886ef4e4e4d7973f474",
+      "size_bytes": 1138285,
+      "total_features": 30000,
+      "sublinear_tf": true
+    }
+  },
+  "optimal_threshold": 0.6,
+  "validation_metrics": {
+    "threshold": 0.6,
+    "total_samples": 7664,
+    "TP": 3257,
+    "TN": 4399,
+    "FP": 1,
+    "FN": 7,
+    "accuracy": 0.999,
+    "precision": 0.9997,
+    "recall": 0.9979,
+    "specificity": 0.9998,
+    "false_positive_rate": 0.0002,
+    "f1_score": 0.9988,
+    "balanced_accuracy": 0.9988,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        4399,
+        1
+      ],
+      [
+        7,
+        3257
+      ]
+    ]
+  },
+  "internal_test_metrics": {
+    "threshold": 0.6,
+    "total_samples": 7666,
+    "TP": 3260,
+    "TN": 4398,
+    "FP": 3,
+    "FN": 5,
+    "accuracy": 0.999,
+    "precision": 0.9991,
+    "recall": 0.9985,
+    "specificity": 0.9993,
+    "false_positive_rate": 0.0007,
+    "f1_score": 0.9988,
+    "balanced_accuracy": 0.9989,
+    "roc_auc": 0.9999,
+    "confusion_matrix": [
+      [
+        4398,
+        3
+      ],
+      [
+        5,
+        3260
+      ]
+    ]
+  },
+  "source_breakdown": {
+    "Hard_Negative_Curated": {
+      "threshold": 0.6,
+      "total_samples": 3,
+      "TP": 0,
+      "TN": 2,
+      "FP": 1,
+      "FN": 0,
+      "accuracy": 0.6667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.6667,
+      "false_positive_rate": 0.3333,
+      "f1_score": 0.0,
+      "balanced_accuracy": 0.6667,
+      "roc_auc": NaN,
+      "confusion_matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "CSIC_2010": {
+      "threshold": 0.6,
+      "total_samples": 3013,
+      "TP": 1502,
+      "TN": 1511,
+      "FP": 0,
+      "FN": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0,
+      "f1_score": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          1511,
+          0
+        ],
+        [
+          0,
+          1502
+        ]
+      ]
+    },
+    "HttpParamsDataset": {
+      "threshold": 0.6,
+      "total_samples": 4650,
+      "TP": 1758,
+      "TN": 2885,
+      "FP": 2,
+      "FN": 5,
+      "accuracy": 0.9985,
+      "precision": 0.9989,
+      "recall": 0.9972,
+      "specificity": 0.9993,
+      "false_positive_rate": 0.0007,
+      "f1_score": 0.998,
+      "balanced_accuracy": 0.9982,
+      "roc_auc": 0.9998,
+      "confusion_matrix": [
+        [
+          2885,
+          2
+        ],
+        [
+          5,
+          1758
+        ]
+      ]
+    }
+  },
+  "attack_category_breakdown": {
+    "cmdi": {
+      "samples": 1504,
+      "recall": 0.9993,
+      "detected": 1503
+    },
+    "path-traversal": {
+      "samples": 48,
+      "recall": 1.0,
+      "detected": 48
+    },
+    "path_traversal": {
+      "samples": 3,
+      "recall": 1.0,
+      "detected": 3
+    },
+    "sqli": {
+      "samples": 1642,
+      "recall": 0.9988,
+      "detected": 1640
+    },
+    "xss": {
+      "samples": 68,
+      "recall": 0.9706,
+      "detected": 66
+    }
+  },
+  "external_modsec_metrics": {
+    "dataset_name": "OWASP ModSecurity Real-World Traffic (Zenodo 17178461)",
+    "total_external_samples": 5000,
+    "detected_malicious": 5000,
+    "external_recall": 1.0,
+    "mean_anomaly_probability": 0.9953,
+    "median_anomaly_probability": 0.9999
+  },
+  "pilot_benchmark_metrics": {
+    "threshold": 0.6,
+    "total_samples": 16,
+    "TP": 3,
+    "TN": 6,
+    "FP": 2,
+    "FN": 5,
+    "accuracy": 0.5625,
+    "precision": 0.6,
+    "recall": 0.375,
+    "specificity": 0.75,
+    "false_positive_rate": 0.25,
+    "f1_score": 0.4615,
+    "balanced_accuracy": 0.5625,
+    "roc_auc": 0.5312,
+    "confusion_matrix": [
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ]
+  },
+  "pilot_sample_details": [
+    {
+      "sample_id": "LGBM-BENIGN-01",
+      "category": "clean_get",
+      "ground_truth": 0,
+      "pred_class": 1,
+      "prob_malicious": 0.9963,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-BENIGN-02",
+      "category": "clean_param",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.0116,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-03",
+      "category": "hard_negative_and",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.1617,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-04",
+      "category": "hard_negative_or",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.0008,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-05",
+      "category": "hard_negative_select",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.0039,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-06",
+      "category": "clean_post",
+      "ground_truth": 0,
+      "pred_class": 1,
+      "prob_malicious": 0.9874,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-BENIGN-07",
+      "category": "clean_url",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.0013,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-08",
+      "category": "hard_negative_script",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.0114,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-01",
+      "category": "sqli",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.9933,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-02",
+      "category": "sqli",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.0003,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-03",
+      "category": "xss",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.2647,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-04",
+      "category": "xss",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.0005,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-05",
+      "category": "cmdi",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.0568,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-06",
+      "category": "cmdi",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.0007,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-07",
+      "category": "path_traversal",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.9977,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-08",
+      "category": "csic_attack_style",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.9996,
+      "correct": true
+    }
+  ]
+}

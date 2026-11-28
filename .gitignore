@@ -1,0 +1,53 @@
+# Python runtime & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Databases & Runtime State
+*.db
+*.sqlite3
+
+# Scan Output & Generated Reports
+reports/*.sarif
+reports/*.html
+reports/*.pdf
+reports/*.json
+reports/*.txt
+!reports/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# Large AI Neural Weights (>50MB) - Hosted on Hugging Face Hub
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# Explicitly track LightGBM V3 serialized models (lightweight <2.5MB)
+!models/lightgbm_v3/lgbm_model_v3.pkl
+!models/lightgbm_v3/tfidf_vectorizer_v3.pkl
+!core/ai/models/Nazzoor_Models/lgbm_model.pkl
+!core/ai/models/Nazzoor_Models/tfidf_vectorizer.pkl
+
+# Secrets, Environment Credentials, and Sensitive Files
+.env
+.env.*
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+
+# Temporary, IDE, OS and Log files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+remas/
+backups/

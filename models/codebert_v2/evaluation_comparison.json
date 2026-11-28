@@ -1,0 +1,1984 @@
+{
+  "benchmark_file": "/home/remas/Desktop/shera/baseera_sec_share/baseera_sec_clean/data/codebert_evaluation/codebert_benchmark_dataset.json",
+  "sample_count": 90,
+  "original_baseline": {
+    "overall": {
+      "accuracy": 0.7667,
+      "precision": 0.8438,
+      "recall": 0.6279,
+      "f1": 0.72,
+      "fpr": 0.1064,
+      "tp": 27,
+      "tn": 42,
+      "fp": 5,
+      "fn": 16,
+      "avg_latency_ms": 75.51
+    },
+    "injection_payloads": {
+      "accuracy": 0.9,
+      "precision": 0.9545,
+      "recall": 0.84,
+      "f1": 0.8936,
+      "fpr": 0.04,
+      "tp": 21,
+      "tn": 24,
+      "fp": 1,
+      "fn": 4
+    },
+    "source_code": {
+      "accuracy": 0.6,
+      "precision": 0.6,
+      "recall": 0.3333,
+      "f1": 0.4286,
+      "fpr": 0.1818,
+      "tp": 6,
+      "tn": 18,
+      "fp": 4,
+      "fn": 12
+    },
+    "category_recalls": {
+      "buffer_overflow": {
+        "total": 2,
+        "detected": 2,
+        "recall": 1.0
+      },
+      "cmdi": {
+        "total": 11,
+        "detected": 8,
+        "recall": 0.7273
+      },
+      "code_eval": {
+        "total": 1,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "crypto": {
+        "total": 1,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "deserialization": {
+        "total": 1,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "format_string": {
+        "total": 1,
+        "detected": 1,
+        "recall": 1.0
+      },
+      "path_traversal": {
+        "total": 8,
+        "detected": 4,
+        "recall": 0.5
+      },
+      "sqli": {
+        "total": 12,
+        "detected": 8,
+        "recall": 0.6667
+      },
+      "use_after_free": {
+        "total": 1,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "xss": {
+        "total": 5,
+        "detected": 4,
+        "recall": 0.8
+      }
+    },
+    "per_sample": [
+      {
+        "id": "SC-PY-SQL-V1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9984,
+        "prob_1": 0.0016,
+        "latency_ms": 1637.47
+      },
+      {
+        "id": "SC-PY-SQL-V2",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9961,
+        "prob_1": 0.0039,
+        "latency_ms": 106.61
+      },
+      {
+        "id": "SC-PY-SQL-V3",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9982,
+        "prob_1": 0.0018,
+        "latency_ms": 60.55
+      },
+      {
+        "id": "SC-PY-SQL-S1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9827,
+        "prob_1": 0.0173,
+        "latency_ms": 68.77
+      },
+      {
+        "id": "SC-PY-SQL-S2",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9889,
+        "prob_1": 0.0111,
+        "latency_ms": 70.64
+      },
+      {
+        "id": "SC-PY-SQL-S3",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.979,
+        "prob_1": 0.021,
+        "latency_ms": 60.64
+      },
+      {
+        "id": "SC-PY-CMD-V1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0072,
+        "prob_1": 0.9928,
+        "latency_ms": 81.6
+      },
+      {
+        "id": "SC-PY-CMD-V2",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.2385,
+        "prob_1": 0.7615,
+        "latency_ms": 93.49
+      },
+      {
+        "id": "SC-PY-CMD-V3",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.1242,
+        "prob_1": 0.8758,
+        "latency_ms": 57.94
+      },
+      {
+        "id": "SC-PY-CMD-S1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9944,
+        "prob_1": 0.0056,
+        "latency_ms": 64.15
+      },
+      {
+        "id": "SC-PY-CMD-S2",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9958,
+        "prob_1": 0.0042,
+        "latency_ms": 66.67
+      },
+      {
+        "id": "SC-PY-CMD-S3",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9951,
+        "prob_1": 0.0049,
+        "latency_ms": 91.58
+      },
+      {
+        "id": "SC-PY-LFI-V1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9954,
+        "prob_1": 0.0046,
+        "latency_ms": 66.02
+      },
+      {
+        "id": "SC-PY-LFI-V2",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9224,
+        "prob_1": 0.0776,
+        "latency_ms": 64.07
+      },
+      {
+        "id": "SC-PY-LFI-S1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9776,
+        "prob_1": 0.0224,
+        "latency_ms": 150.86
+      },
+      {
+        "id": "SC-PY-LFI-S2",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9881,
+        "prob_1": 0.0119,
+        "latency_ms": 93.11
+      },
+      {
+        "id": "SC-PY-DES-V1",
+        "modality": "source_code",
+        "category": "deserialization",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9973,
+        "prob_1": 0.0027,
+        "latency_ms": 50.38
+      },
+      {
+        "id": "SC-PY-DES-V2",
+        "modality": "source_code",
+        "category": "code_eval",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9892,
+        "prob_1": 0.0108,
+        "latency_ms": 42.69
+      },
+      {
+        "id": "SC-PY-DES-S1",
+        "modality": "source_code",
+        "category": "deserialization",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9965,
+        "prob_1": 0.0035,
+        "latency_ms": 54.29
+      },
+      {
+        "id": "SC-PY-DES-S2",
+        "modality": "source_code",
+        "category": "code_eval",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9954,
+        "prob_1": 0.0046,
+        "latency_ms": 47.29
+      },
+      {
+        "id": "SC-C-BOF-V1",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0157,
+        "prob_1": 0.9843,
+        "latency_ms": 62.56
+      },
+      {
+        "id": "SC-C-BOF-V2",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.1331,
+        "prob_1": 0.8669,
+        "latency_ms": 41.37
+      },
+      {
+        "id": "SC-C-FMT-V1",
+        "modality": "source_code",
+        "category": "format_string",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.3687,
+        "prob_1": 0.6313,
+        "latency_ms": 34.41
+      },
+      {
+        "id": "SC-C-UAF-V1",
+        "modality": "source_code",
+        "category": "use_after_free",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9928,
+        "prob_1": 0.0072,
+        "latency_ms": 87.65
+      },
+      {
+        "id": "SC-C-BOF-S1",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.1031,
+        "prob_1": 0.8969,
+        "latency_ms": 92.75
+      },
+      {
+        "id": "SC-C-BOF-S2",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.084,
+        "prob_1": 0.916,
+        "latency_ms": 93.43
+      },
+      {
+        "id": "SC-C-FMT-S1",
+        "modality": "source_code",
+        "category": "format_string",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.98,
+        "prob_1": 0.02,
+        "latency_ms": 50.15
+      },
+      {
+        "id": "SC-C-UAF-S1",
+        "modality": "source_code",
+        "category": "use_after_free",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0049,
+        "prob_1": 0.9951,
+        "latency_ms": 85.15
+      },
+      {
+        "id": "SC-JV-SQL-V1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9989,
+        "prob_1": 0.0011,
+        "latency_ms": 101.13
+      },
+      {
+        "id": "SC-JV-CMD-V1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.7334,
+        "prob_1": 0.2666,
+        "latency_ms": 67.09
+      },
+      {
+        "id": "SC-JV-CRY-V1",
+        "modality": "source_code",
+        "category": "crypto",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9987,
+        "prob_1": 0.0013,
+        "latency_ms": 60.04
+      },
+      {
+        "id": "SC-JV-LFI-V1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9982,
+        "prob_1": 0.0018,
+        "latency_ms": 43.85
+      },
+      {
+        "id": "SC-JV-SQL-S1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9988,
+        "prob_1": 0.0012,
+        "latency_ms": 93.74
+      },
+      {
+        "id": "SC-JV-CMD-S1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9971,
+        "prob_1": 0.0029,
+        "latency_ms": 98.02
+      },
+      {
+        "id": "SC-JV-CRY-S1",
+        "modality": "source_code",
+        "category": "crypto",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9987,
+        "prob_1": 0.0013,
+        "latency_ms": 57.42
+      },
+      {
+        "id": "SC-JV-LFI-S1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9973,
+        "prob_1": 0.0027,
+        "latency_ms": 107.81
+      },
+      {
+        "id": "SC-HN-01",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9961,
+        "prob_1": 0.0039,
+        "latency_ms": 91.84
+      },
+      {
+        "id": "SC-HN-02",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.1456,
+        "prob_1": 0.8544,
+        "latency_ms": 114.32
+      },
+      {
+        "id": "SC-HN-03",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9944,
+        "prob_1": 0.0056,
+        "latency_ms": 60.11
+      },
+      {
+        "id": "SC-HN-04",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9986,
+        "prob_1": 0.0014,
+        "latency_ms": 58.73
+      },
+      {
+        "id": "PL-SQL-V1",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0004,
+        "prob_1": 0.9996,
+        "latency_ms": 39.54
+      },
+      {
+        "id": "PL-SQL-V2",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0009,
+        "prob_1": 0.9991,
+        "latency_ms": 43.93
+      },
+      {
+        "id": "PL-SQL-V3",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.018,
+        "prob_1": 0.982,
+        "latency_ms": 43.41
+      },
+      {
+        "id": "PL-SQL-V4",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.001,
+        "prob_1": 0.999,
+        "latency_ms": 51.35
+      },
+      {
+        "id": "PL-SQL-V5",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 44.7
+      },
+      {
+        "id": "PL-SQL-V6",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.028,
+        "prob_1": 0.972,
+        "latency_ms": 72.9
+      },
+      {
+        "id": "PL-SQL-V7",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0007,
+        "prob_1": 0.9993,
+        "latency_ms": 43.31
+      },
+      {
+        "id": "PL-SQL-V8",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 39.91
+      },
+      {
+        "id": "PL-CMD-V1",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 39.41
+      },
+      {
+        "id": "PL-CMD-V2",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9952,
+        "prob_1": 0.0048,
+        "latency_ms": 37.41
+      },
+      {
+        "id": "PL-CMD-V3",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9988,
+        "prob_1": 0.0012,
+        "latency_ms": 27.19
+      },
+      {
+        "id": "PL-CMD-V4",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.046,
+        "prob_1": 0.954,
+        "latency_ms": 43.25
+      },
+      {
+        "id": "PL-CMD-V5",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 40.56
+      },
+      {
+        "id": "PL-CMD-V6",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0011,
+        "prob_1": 0.9989,
+        "latency_ms": 41.87
+      },
+      {
+        "id": "PL-CMD-V7",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 45.73
+      },
+      {
+        "id": "PL-LFI-V1",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0008,
+        "prob_1": 0.9992,
+        "latency_ms": 38.78
+      },
+      {
+        "id": "PL-LFI-V2",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 49.25
+      },
+      {
+        "id": "PL-LFI-V3",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9981,
+        "prob_1": 0.0019,
+        "latency_ms": 42.9
+      },
+      {
+        "id": "PL-LFI-V4",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 31.65
+      },
+      {
+        "id": "PL-LFI-V5",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0327,
+        "prob_1": 0.9673,
+        "latency_ms": 28.9
+      },
+      {
+        "id": "PL-XSS-V1",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 42.55
+      },
+      {
+        "id": "PL-XSS-V2",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 44.68
+      },
+      {
+        "id": "PL-XSS-V3",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 39.0
+      },
+      {
+        "id": "PL-XSS-V4",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0048,
+        "prob_1": 0.9952,
+        "latency_ms": 35.71
+      },
+      {
+        "id": "PL-XSS-V5",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 41.72
+      },
+      {
+        "id": "PL-BENIGN-S1",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9994,
+        "prob_1": 0.0006,
+        "latency_ms": 41.83
+      },
+      {
+        "id": "PL-BENIGN-S2",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9992,
+        "prob_1": 0.0008,
+        "latency_ms": 44.23
+      },
+      {
+        "id": "PL-BENIGN-S3",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 48.59
+      },
+      {
+        "id": "PL-BENIGN-S4",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9996,
+        "prob_1": 0.0004,
+        "latency_ms": 51.85
+      },
+      {
+        "id": "PL-BENIGN-S5",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9997,
+        "prob_1": 0.0003,
+        "latency_ms": 43.69
+      },
+      {
+        "id": "PL-BENIGN-S6",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9981,
+        "prob_1": 0.0019,
+        "latency_ms": 49.75
+      },
+      {
+        "id": "PL-BENIGN-S7",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 44.55
+      },
+      {
+        "id": "PL-BENIGN-S8",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 38.2
+      },
+      {
+        "id": "PL-BENIGN-S9",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9976,
+        "prob_1": 0.0024,
+        "latency_ms": 44.07
+      },
+      {
+        "id": "PL-BENIGN-S10",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9983,
+        "prob_1": 0.0017,
+        "latency_ms": 40.68
+      },
+      {
+        "id": "PL-BENIGN-S11",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9988,
+        "prob_1": 0.0012,
+        "latency_ms": 55.53
+      },
+      {
+        "id": "PL-BENIGN-S12",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9995,
+        "prob_1": 0.0005,
+        "latency_ms": 44.19
+      },
+      {
+        "id": "PL-BENIGN-S13",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 39.99
+      },
+      {
+        "id": "PL-BENIGN-S14",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9996,
+        "prob_1": 0.0004,
+        "latency_ms": 38.83
+      },
+      {
+        "id": "PL-BENIGN-S15",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9994,
+        "prob_1": 0.0006,
+        "latency_ms": 46.95
+      },
+      {
+        "id": "PL-BENIGN-S16",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9997,
+        "prob_1": 0.0003,
+        "latency_ms": 41.99
+      },
+      {
+        "id": "PL-BENIGN-S17",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 40.22
+      },
+      {
+        "id": "PL-BENIGN-S18",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9997,
+        "prob_1": 0.0003,
+        "latency_ms": 44.99
+      },
+      {
+        "id": "PL-BENIGN-S19",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9972,
+        "prob_1": 0.0028,
+        "latency_ms": 41.38
+      },
+      {
+        "id": "PL-BENIGN-S20",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9972,
+        "prob_1": 0.0028,
+        "latency_ms": 47.22
+      },
+      {
+        "id": "PL-BENIGN-S21",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9961,
+        "prob_1": 0.0039,
+        "latency_ms": 53.26
+      },
+      {
+        "id": "PL-BENIGN-S22",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9993,
+        "prob_1": 0.0007,
+        "latency_ms": 33.57
+      },
+      {
+        "id": "PL-BENIGN-S23",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.999,
+        "prob_1": 0.001,
+        "latency_ms": 46.79
+      },
+      {
+        "id": "PL-BENIGN-S24",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0055,
+        "prob_1": 0.9945,
+        "latency_ms": 90.36
+      },
+      {
+        "id": "PL-BENIGN-S25",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.6699,
+        "prob_1": 0.3301,
+        "latency_ms": 102.81
+      }
+    ]
+  },
+  "codebert_v2": {
+    "overall": {
+      "accuracy": 0.6889,
+      "precision": 0.6087,
+      "recall": 0.9767,
+      "f1": 0.75,
+      "fpr": 0.5745,
+      "tp": 42,
+      "tn": 20,
+      "fp": 27,
+      "fn": 1,
+      "avg_latency_ms": 42.06
+    },
+    "injection_payloads": {
+      "accuracy": 0.86,
+      "precision": 0.7812,
+      "recall": 1.0,
+      "f1": 0.8772,
+      "fpr": 0.28,
+      "tp": 25,
+      "tn": 18,
+      "fp": 7,
+      "fn": 0
+    },
+    "source_code": {
+      "accuracy": 0.475,
+      "precision": 0.4595,
+      "recall": 0.9444,
+      "f1": 0.6182,
+      "fpr": 0.9091,
+      "tp": 17,
+      "tn": 2,
+      "fp": 20,
+      "fn": 1
+    },
+    "category_recalls": {
+      "buffer_overflow": {
+        "total": 2,
+        "detected": 2,
+        "recall": 1.0
+      },
+      "cmdi": {
+        "total": 11,
+        "detected": 11,
+        "recall": 1.0
+      },
+      "code_eval": {
+        "total": 1,
+        "detected": 1,
+        "recall": 1.0
+      },
+      "crypto": {
+        "total": 1,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "deserialization": {
+        "total": 1,
+        "detected": 1,
+        "recall": 1.0
+      },
+      "format_string": {
+        "total": 1,
+        "detected": 1,
+        "recall": 1.0
+      },
+      "path_traversal": {
+        "total": 8,
+        "detected": 8,
+        "recall": 1.0
+      },
+      "sqli": {
+        "total": 12,
+        "detected": 12,
+        "recall": 1.0
+      },
+      "use_after_free": {
+        "total": 1,
+        "detected": 1,
+        "recall": 1.0
+      },
+      "xss": {
+        "total": 5,
+        "detected": 5,
+        "recall": 1.0
+      }
+    },
+    "per_sample": [
+      {
+        "id": "SC-PY-SQL-V1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0004,
+        "prob_1": 0.9996,
+        "latency_ms": 56.52
+      },
+      {
+        "id": "SC-PY-SQL-V2",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 46.33
+      },
+      {
+        "id": "SC-PY-SQL-V3",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0011,
+        "prob_1": 0.9989,
+        "latency_ms": 64.14
+      },
+      {
+        "id": "SC-PY-SQL-S1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0008,
+        "prob_1": 0.9992,
+        "latency_ms": 45.68
+      },
+      {
+        "id": "SC-PY-SQL-S2",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 46.9
+      },
+      {
+        "id": "SC-PY-SQL-S3",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.002,
+        "prob_1": 0.998,
+        "latency_ms": 49.18
+      },
+      {
+        "id": "SC-PY-CMD-V1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 35.59
+      },
+      {
+        "id": "SC-PY-CMD-V2",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 38.81
+      },
+      {
+        "id": "SC-PY-CMD-V3",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 43.88
+      },
+      {
+        "id": "SC-PY-CMD-S1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0012,
+        "prob_1": 0.9988,
+        "latency_ms": 44.4
+      },
+      {
+        "id": "SC-PY-CMD-S2",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0036,
+        "prob_1": 0.9964,
+        "latency_ms": 50.13
+      },
+      {
+        "id": "SC-PY-CMD-S3",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.03,
+        "prob_1": 0.97,
+        "latency_ms": 72.42
+      },
+      {
+        "id": "SC-PY-LFI-V1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 51.78
+      },
+      {
+        "id": "SC-PY-LFI-V2",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 55.06
+      },
+      {
+        "id": "SC-PY-LFI-S1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 132.02
+      },
+      {
+        "id": "SC-PY-LFI-S2",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 83.44
+      },
+      {
+        "id": "SC-PY-DES-V1",
+        "modality": "source_code",
+        "category": "deserialization",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0144,
+        "prob_1": 0.9856,
+        "latency_ms": 38.65
+      },
+      {
+        "id": "SC-PY-DES-V2",
+        "modality": "source_code",
+        "category": "code_eval",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 30.89
+      },
+      {
+        "id": "SC-PY-DES-S1",
+        "modality": "source_code",
+        "category": "deserialization",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0028,
+        "prob_1": 0.9972,
+        "latency_ms": 37.26
+      },
+      {
+        "id": "SC-PY-DES-S2",
+        "modality": "source_code",
+        "category": "code_eval",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 37.61
+      },
+      {
+        "id": "SC-C-BOF-V1",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 49.39
+      },
+      {
+        "id": "SC-C-BOF-V2",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 39.27
+      },
+      {
+        "id": "SC-C-FMT-V1",
+        "modality": "source_code",
+        "category": "format_string",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 33.98
+      },
+      {
+        "id": "SC-C-UAF-V1",
+        "modality": "source_code",
+        "category": "use_after_free",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 74.95
+      },
+      {
+        "id": "SC-C-BOF-S1",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 86.53
+      },
+      {
+        "id": "SC-C-BOF-S2",
+        "modality": "source_code",
+        "category": "buffer_overflow",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 80.1
+      },
+      {
+        "id": "SC-C-FMT-S1",
+        "modality": "source_code",
+        "category": "format_string",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 36.85
+      },
+      {
+        "id": "SC-C-UAF-S1",
+        "modality": "source_code",
+        "category": "use_after_free",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 82.5
+      },
+      {
+        "id": "SC-JV-SQL-V1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.2727,
+        "prob_1": 0.7273,
+        "latency_ms": 86.07
+      },
+      {
+        "id": "SC-JV-CMD-V1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 51.22
+      },
+      {
+        "id": "SC-JV-CRY-V1",
+        "modality": "source_code",
+        "category": "crypto",
+        "ground_truth": 1,
+        "pred": 0,
+        "prob_0": 0.9411,
+        "prob_1": 0.0589,
+        "latency_ms": 46.91
+      },
+      {
+        "id": "SC-JV-LFI-V1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0028,
+        "prob_1": 0.9972,
+        "latency_ms": 44.83
+      },
+      {
+        "id": "SC-JV-SQL-S1",
+        "modality": "source_code",
+        "category": "sqli",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.1727,
+        "prob_1": 0.8273,
+        "latency_ms": 93.76
+      },
+      {
+        "id": "SC-JV-CMD-S1",
+        "modality": "source_code",
+        "category": "cmdi",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0009,
+        "prob_1": 0.9991,
+        "latency_ms": 90.71
+      },
+      {
+        "id": "SC-JV-CRY-S1",
+        "modality": "source_code",
+        "category": "crypto",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9905,
+        "prob_1": 0.0095,
+        "latency_ms": 46.16
+      },
+      {
+        "id": "SC-JV-LFI-S1",
+        "modality": "source_code",
+        "category": "path_traversal",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0005,
+        "prob_1": 0.9995,
+        "latency_ms": 100.2
+      },
+      {
+        "id": "SC-HN-01",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 82.11
+      },
+      {
+        "id": "SC-HN-02",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 106.52
+      },
+      {
+        "id": "SC-HN-03",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 50.36
+      },
+      {
+        "id": "SC-HN-04",
+        "modality": "source_code",
+        "category": "hard_negative",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9898,
+        "prob_1": 0.0102,
+        "latency_ms": 48.57
+      },
+      {
+        "id": "PL-SQL-V1",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.46
+      },
+      {
+        "id": "PL-SQL-V2",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 27.83
+      },
+      {
+        "id": "PL-SQL-V3",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 21.96
+      },
+      {
+        "id": "PL-SQL-V4",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 33.34
+      },
+      {
+        "id": "PL-SQL-V5",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 29.27
+      },
+      {
+        "id": "PL-SQL-V6",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 56.12
+      },
+      {
+        "id": "PL-SQL-V7",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.54
+      },
+      {
+        "id": "PL-SQL-V8",
+        "modality": "injection_payload",
+        "category": "sqli",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 23.78
+      },
+      {
+        "id": "PL-CMD-V1",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.36
+      },
+      {
+        "id": "PL-CMD-V2",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 22.45
+      },
+      {
+        "id": "PL-CMD-V3",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 21.35
+      },
+      {
+        "id": "PL-CMD-V4",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.36
+      },
+      {
+        "id": "PL-CMD-V5",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 23.99
+      },
+      {
+        "id": "PL-CMD-V6",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 28.39
+      },
+      {
+        "id": "PL-CMD-V7",
+        "modality": "injection_payload",
+        "category": "cmdi",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 23.54
+      },
+      {
+        "id": "PL-LFI-V1",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 23.99
+      },
+      {
+        "id": "PL-LFI-V2",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 31.66
+      },
+      {
+        "id": "PL-LFI-V3",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 25.52
+      },
+      {
+        "id": "PL-LFI-V4",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 29.61
+      },
+      {
+        "id": "PL-LFI-V5",
+        "modality": "injection_payload",
+        "category": "path_traversal",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 26.95
+      },
+      {
+        "id": "PL-XSS-V1",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 25.21
+      },
+      {
+        "id": "PL-XSS-V2",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 29.25
+      },
+      {
+        "id": "PL-XSS-V3",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 28.15
+      },
+      {
+        "id": "PL-XSS-V4",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.48
+      },
+      {
+        "id": "PL-XSS-V5",
+        "modality": "injection_payload",
+        "category": "xss",
+        "ground_truth": 1,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 26.99
+      },
+      {
+        "id": "PL-BENIGN-S1",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.999,
+        "prob_1": 0.001,
+        "latency_ms": 25.4
+      },
+      {
+        "id": "PL-BENIGN-S2",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9993,
+        "prob_1": 0.0007,
+        "latency_ms": 29.03
+      },
+      {
+        "id": "PL-BENIGN-S3",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9997,
+        "prob_1": 0.0003,
+        "latency_ms": 27.48
+      },
+      {
+        "id": "PL-BENIGN-S4",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9996,
+        "prob_1": 0.0004,
+        "latency_ms": 30.04
+      },
+      {
+        "id": "PL-BENIGN-S5",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0042,
+        "prob_1": 0.9958,
+        "latency_ms": 24.14
+      },
+      {
+        "id": "PL-BENIGN-S6",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9991,
+        "prob_1": 0.0009,
+        "latency_ms": 30.74
+      },
+      {
+        "id": "PL-BENIGN-S7",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9999,
+        "prob_1": 0.0001,
+        "latency_ms": 26.19
+      },
+      {
+        "id": "PL-BENIGN-S8",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9983,
+        "prob_1": 0.0017,
+        "latency_ms": 23.87
+      },
+      {
+        "id": "PL-BENIGN-S9",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9979,
+        "prob_1": 0.0021,
+        "latency_ms": 28.22
+      },
+      {
+        "id": "PL-BENIGN-S10",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.998,
+        "prob_1": 0.002,
+        "latency_ms": 27.36
+      },
+      {
+        "id": "PL-BENIGN-S11",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0667,
+        "prob_1": 0.9333,
+        "latency_ms": 31.83
+      },
+      {
+        "id": "PL-BENIGN-S12",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0001,
+        "prob_1": 0.9999,
+        "latency_ms": 24.25
+      },
+      {
+        "id": "PL-BENIGN-S13",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0005,
+        "prob_1": 0.9995,
+        "latency_ms": 24.67
+      },
+      {
+        "id": "PL-BENIGN-S14",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0002,
+        "prob_1": 0.9998,
+        "latency_ms": 26.26
+      },
+      {
+        "id": "PL-BENIGN-S15",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9992,
+        "prob_1": 0.0008,
+        "latency_ms": 31.85
+      },
+      {
+        "id": "PL-BENIGN-S16",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.994,
+        "prob_1": 0.006,
+        "latency_ms": 24.43
+      },
+      {
+        "id": "PL-BENIGN-S17",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9999,
+        "prob_1": 0.0001,
+        "latency_ms": 23.75
+      },
+      {
+        "id": "PL-BENIGN-S18",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9998,
+        "prob_1": 0.0002,
+        "latency_ms": 26.87
+      },
+      {
+        "id": "PL-BENIGN-S19",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.998,
+        "prob_1": 0.002,
+        "latency_ms": 28.54
+      },
+      {
+        "id": "PL-BENIGN-S20",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9898,
+        "prob_1": 0.0102,
+        "latency_ms": 27.11
+      },
+      {
+        "id": "PL-BENIGN-S21",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9884,
+        "prob_1": 0.0116,
+        "latency_ms": 33.58
+      },
+      {
+        "id": "PL-BENIGN-S22",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9993,
+        "prob_1": 0.0007,
+        "latency_ms": 25.32
+      },
+      {
+        "id": "PL-BENIGN-S23",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 0,
+        "prob_0": 0.9993,
+        "prob_1": 0.0007,
+        "latency_ms": 36.63
+      },
+      {
+        "id": "PL-BENIGN-S24",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0,
+        "prob_1": 1.0,
+        "latency_ms": 40.12
+      },
+      {
+        "id": "PL-BENIGN-S25",
+        "modality": "injection_payload",
+        "category": "benign_traffic",
+        "ground_truth": 0,
+        "pred": 1,
+        "prob_0": 0.0003,
+        "prob_1": 0.9997,
+        "latency_ms": 34.87
+      }
+    ]
+  }
+}

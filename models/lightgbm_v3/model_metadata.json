@@ -1,0 +1,446 @@
+{
+  "model_name": "BaseeraSec LightGBM v3 (Group-Partitioned & Multi-Track)",
+  "version": "3.0.0-phase4.3",
+  "created_at": "2026-11-28T10:30:13Z",
+  "frameworks": {
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.1",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "artifacts": {
+    "model_checkpoint": {
+      "file": "lgbm_model_v3.pkl",
+      "sha256": "2dd79e57442ec661960569b0d1cfe72d4dda0730d01148d5b2d323deba1d92d9",
+      "size_bytes": 1044244,
+      "n_estimators_trained": 14,
+      "n_features_in": 30000
+    },
+    "vectorizer": {
+      "file": "tfidf_vectorizer_v3.pkl",
+      "sha256": "134a9fb2612c5a845e09feca584de7135a6397c01261759378d540bb6eace2dd",
+      "size_bytes": 1339372,
+      "total_features": 30000,
+      "sublinear_tf": true
+    }
+  },
+  "optimal_threshold": 0.54,
+  "validation_metrics": {
+    "threshold": 0.54,
+    "total_samples": 7892,
+    "TP": 3099,
+    "TN": 3214,
+    "FP": 1179,
+    "FN": 400,
+    "accuracy": 0.7999,
+    "precision": 0.7244,
+    "recall": 0.8857,
+    "specificity": 0.7316,
+    "false_positive_rate": 0.2684,
+    "f1_score": 0.797,
+    "balanced_accuracy": 0.8087,
+    "roc_auc": 0.7839,
+    "confusion_matrix": [
+      [
+        3214,
+        1179
+      ],
+      [
+        400,
+        3099
+      ]
+    ]
+  },
+  "internal_test_metrics": {
+    "threshold": 0.54,
+    "total_samples": 7348,
+    "TP": 2616,
+    "TN": 3089,
+    "FP": 1637,
+    "FN": 6,
+    "accuracy": 0.7764,
+    "precision": 0.6151,
+    "recall": 0.9977,
+    "specificity": 0.6536,
+    "false_positive_rate": 0.3464,
+    "f1_score": 0.761,
+    "balanced_accuracy": 0.8257,
+    "roc_auc": 0.8619,
+    "confusion_matrix": [
+      [
+        3089,
+        1637
+      ],
+      [
+        6,
+        2616
+      ]
+    ]
+  },
+  "source_breakdown": {
+    "CSIC_2010": {
+      "threshold": 0.54,
+      "total_samples": 3280,
+      "TP": 1645,
+      "TN": 0,
+      "FP": 1635,
+      "FN": 0,
+      "accuracy": 0.5015,
+      "precision": 0.5015,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "false_positive_rate": 1.0,
+      "f1_score": 0.668,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5575,
+      "confusion_matrix": [
+        [
+          0,
+          1635
+        ],
+        [
+          0,
+          1645
+        ]
+      ]
+    },
+    "Complementary_Synthetic": {
+      "threshold": 0.54,
+      "total_samples": 16,
+      "TP": 14,
+      "TN": 1,
+      "FP": 0,
+      "FN": 1,
+      "accuracy": 0.9375,
+      "precision": 1.0,
+      "recall": 0.9333,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0,
+      "f1_score": 0.9655,
+      "balanced_accuracy": 0.9667,
+      "roc_auc": 0.9333,
+      "confusion_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    "Expanded_Hard_Negatives": {
+      "threshold": 0.54,
+      "total_samples": 6,
+      "TP": 0,
+      "TN": 6,
+      "FP": 0,
+      "FN": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0,
+      "f1_score": 0.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "HttpParamsDataset": {
+      "threshold": 0.54,
+      "total_samples": 4046,
+      "TP": 957,
+      "TN": 3082,
+      "FP": 2,
+      "FN": 5,
+      "accuracy": 0.9983,
+      "precision": 0.9979,
+      "recall": 0.9948,
+      "specificity": 0.9994,
+      "false_positive_rate": 0.0006,
+      "f1_score": 0.9964,
+      "balanced_accuracy": 0.9971,
+      "roc_auc": 0.999,
+      "confusion_matrix": [
+        [
+          3082,
+          2
+        ],
+        [
+          5,
+          957
+        ]
+      ]
+    }
+  },
+  "attack_category_breakdown": {
+    "anomalous_request": {
+      "samples": 1428,
+      "recall": 1.0,
+      "detected": 1428
+    },
+    "cmdi": {
+      "samples": 38,
+      "recall": 0.8947,
+      "detected": 34
+    },
+    "path-traversal": {
+      "samples": 30,
+      "recall": 0.9667,
+      "detected": 29
+    },
+    "path_traversal": {
+      "samples": 35,
+      "recall": 1.0,
+      "detected": 35
+    },
+    "sqli": {
+      "samples": 903,
+      "recall": 0.9989,
+      "detected": 902
+    },
+    "xss": {
+      "samples": 188,
+      "recall": 1.0,
+      "detected": 188
+    }
+  },
+  "external_modsec_metrics": {
+    "dataset_name": "OWASP ModSecurity Real-World Traffic (Zenodo 17178461)",
+    "total_external_samples": 5000,
+    "detected_malicious": 4902,
+    "external_recall": 0.9804,
+    "mean_anomaly_probability": 0.6292,
+    "median_anomaly_probability": 0.5964
+  },
+  "pilot_benchmark_metrics": {
+    "threshold": 0.54,
+    "total_samples": 16,
+    "TP": 5,
+    "TN": 7,
+    "FP": 1,
+    "FN": 3,
+    "accuracy": 0.75,
+    "precision": 0.8333,
+    "recall": 0.625,
+    "specificity": 0.875,
+    "false_positive_rate": 0.125,
+    "f1_score": 0.7143,
+    "balanced_accuracy": 0.75,
+    "roc_auc": 0.6328,
+    "confusion_matrix": [
+      [
+        7,
+        1
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "pilot_sample_details": [
+    {
+      "sample_id": "LGBM-BENIGN-01",
+      "category": "clean_get",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.4293,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-02",
+      "category": "clean_param",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.2814,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-03",
+      "category": "hard_negative_and",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.5119,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-04",
+      "category": "hard_negative_or",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.4844,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-05",
+      "category": "hard_negative_select",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.4282,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-06",
+      "category": "clean_post",
+      "ground_truth": 0,
+      "pred_class": 1,
+      "prob_malicious": 0.638,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-BENIGN-07",
+      "category": "clean_url",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.1634,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-BENIGN-08",
+      "category": "hard_negative_script",
+      "ground_truth": 0,
+      "pred_class": 0,
+      "prob_malicious": 0.1642,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-01",
+      "category": "sqli",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.8112,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-02",
+      "category": "sqli",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.1634,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-03",
+      "category": "xss",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.6413,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-04",
+      "category": "xss",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.5955,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-05",
+      "category": "cmdi",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.1634,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-06",
+      "category": "cmdi",
+      "ground_truth": 1,
+      "pred_class": 0,
+      "prob_malicious": 0.1634,
+      "correct": false
+    },
+    {
+      "sample_id": "LGBM-ATTACK-07",
+      "category": "path_traversal",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.6976,
+      "correct": true
+    },
+    {
+      "sample_id": "LGBM-ATTACK-08",
+      "category": "csic_attack_style",
+      "ground_truth": 1,
+      "pred_class": 1,
+      "prob_malicious": 0.7868,
+      "correct": true
+    }
+  ],
+  "clean_generalization_benchmark": [
+    {
+      "id": "CLEAN_ROOT",
+      "raw": "GET / HTTP/1.1\r\nHost: google.com\r\nUser-Agent: Mozilla/5.0\r\n\r",
+      "norm": "GET /",
+      "prob_malicious": 0.5541,
+      "predicted_clean": false
+    },
+    {
+      "id": "CLEAN_INDEX",
+      "raw": "GET /index.html HTTP/1.1\r\nHost: example.com\r\nAccept: text/ht",
+      "norm": "GET /index.html",
+      "prob_malicious": 0.5897,
+      "predicted_clean": false
+    },
+    {
+      "id": "CLEAN_ROBOTS",
+      "raw": "GET /robots.txt HTTP/1.1\r\nHost: wikipedia.org\r\n\r\n",
+      "norm": "GET /robots.txt",
+      "prob_malicious": 0.5964,
+      "predicted_clean": false
+    },
+    {
+      "id": "CLEAN_SITEMAP",
+      "raw": "GET /sitemap.xml HTTP/1.1\r\nHost: myapp.internal\r\n\r\n",
+      "norm": "GET /sitemap.xml",
+      "prob_malicious": 0.5812,
+      "predicted_clean": false
+    },
+    {
+      "id": "CLEAN_HEALTH",
+      "raw": "GET /api/v1/health HTTP/1.1\r\nHost: localhost:8000\r\n\r\n",
+      "norm": "GET /api/v1/health",
+      "prob_malicious": 0.5491,
+      "predicted_clean": false
+    },
+    {
+      "id": "CLEAN_SEARCH",
+      "raw": "GET /search?q=cybersecurity+tutorials&lang=en HTTP/1.1\r\nHost",
+      "norm": "GET /search | QUERY: q=cybersecurity tutorials&lang=en",
+      "prob_malicious": 0.4566,
+      "predicted_clean": true
+    },
+    {
+      "id": "CLEAN_LOGIN_POST",
+      "raw": "POST /login HTTP/1.1\r\nHost: app.local\r\nContent-Type: applica",
+      "norm": "POST /login | content-type: application/x-www-form-urlencode",
+      "prob_malicious": 0.6482,
+      "predicted_clean": false
+    },
+    {
+      "id": "HARD_NEG_SUBSCRIPTION",
+      "raw": "subscription_description_text",
+      "norm": "subscription_description_text",
+      "prob_malicious": 0.4094,
+      "predicted_clean": true
+    },
+    {
+      "id": "HARD_NEG_SQL_SELECT",
+      "raw": "Please select your favorite dessert from the banquet table m",
+      "norm": "Please select your favorite dessert from the banquet table m",
+      "prob_malicious": 0.6944,
+      "predicted_clean": false
+    }
+  ]
+}

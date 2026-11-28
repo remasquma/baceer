@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: baseera-sec
+    runtime: docker
+    dockerfilePath: Dockerfile
+    plan: standard
+    region: oregon
+    envVars:
+      - key: BASEERA_CLOUD_MODE
+        value: "1"
+      - key: BASEERA_LOG_LEVEL
+        value: "INFO"

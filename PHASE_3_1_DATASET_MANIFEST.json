@@ -1,0 +1,91 @@
+{
+  "manifest_metadata": {
+    "generated_at": "2026-11-26T19:21:00Z",
+    "phase": "Phase 3.1 Dataset Engineering",
+    "storage_directory": "phase_3_1_datasets/",
+    "leakage_validation_passed": true
+  },
+  "datasets": [
+    {
+      "dataset_name": "CodeBERT SAST Function Benchmark",
+      "target_model": "codebert",
+      "operational_role": "Source Code Vulnerability Detection (SAST)",
+      "primary_candidate_source": "DiverseVul (Wagner Group / UC Berkeley)",
+      "source_url": "https://github.com/wagner-group/diversevul",
+      "curated_local_path": "phase_3_1_datasets/codebert/processed/codebert_evaluation_dataset.json",
+      "total_samples": 16,
+      "class_distribution": {
+        "0 (Safe Function)": 8,
+        "1 (Vulnerable Function)": 8
+      },
+      "programming_languages": ["c", "python", "java"],
+      "vulnerability_categories": [
+        "buffer_overflow",
+        "sqli",
+        "cmdi",
+        "integer_overflow",
+        "path_traversal",
+        "format_string",
+        "use_after_free",
+        "crypto",
+        "insecure_deserialization",
+        "hard_negative"
+      ],
+      "known_limitations": "Model has not been calibrated with temperature scaling; function lengths must fit within 512 tokens.",
+      "training_overlap_status": "Unknown (CodeBERT training code unreleased; repository-level provenance preserved to minimize leakage)."
+    },
+    {
+      "dataset_name": "LightGBM HTTP Attack Screening Benchmark",
+      "target_model": "lightgbm",
+      "operational_role": "HTTP Anomaly & Attack Payload Screening (DAST / WAF Reconnaissance)",
+      "primary_candidate_sources": [
+        "SecLists (Daniel Miessler) / PayloadsAllTheThings",
+        "ISCX CSIC 2010 HTTP Dataset (Fingerprint baseline)",
+        "OWASP Benchmark HTTP Testbeds"
+      ],
+      "curated_local_path": "phase_3_1_datasets/lightgbm/processed/lightgbm_evaluation_dataset.json",
+      "total_samples": 16,
+      "class_distribution": {
+        "0 (Benign HTTP Traffic)": 8,
+        "1 (Malicious Attack Injections)": 8
+      },
+      "attack_categories": [
+        "clean_get",
+        "clean_post",
+        "clean_param",
+        "hard_negative_and",
+        "hard_negative_or",
+        "hard_negative_select",
+        "hard_negative_script",
+        "sqli",
+        "xss",
+        "cmdi",
+        "path_traversal",
+        "csic_attack_style"
+      ],
+      "known_limitations": "Existing decision threshold is 0.50, which causes false positives on borderline English sentences containing SQL words; requires threshold calibration to >=0.75.",
+      "training_overlap_status": "CSIC 2010 samples are treated as suspected training data; SecLists and PayloadsAllTheThings provide independent held-out verification."
+    },
+    {
+      "dataset_name": "DistilRoBERTa Exploratory Domain Probe Dataset",
+      "target_model": "distilroberta",
+      "operational_role": "Exploratory Behavioral Mapping (Not Approved for Production)",
+      "curated_local_path": "phase_3_1_datasets/distilroberta/processed/distilroberta_exploratory_dataset.json",
+      "total_samples": 8,
+      "class_distribution": {
+        "unassigned_exploratory": 8
+      },
+      "probe_domains": [
+        "clean_python",
+        "vulnerable_python",
+        "clean_english",
+        "security_documentation",
+        "sqli_space_separated",
+        "sqli_punctuation_heavy",
+        "markdown_symbols",
+        "academic_text"
+      ],
+      "known_limitations": "Model exhibits severe syntactic collapse on punctuation tokens; not suitable for production deployment in current state."
+    }
+  ]
+}
