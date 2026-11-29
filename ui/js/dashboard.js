@@ -23,6 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const panelLocalInput = document.getElementById("panel-local-input");
   const targetUrlInput = document.getElementById("target-url");
   const btnStartAudit = document.getElementById("btn-start-audit");
+  const btnCancelAudit = document.getElementById("btn-cancel-audit");
+  let currentAuditAbortController = null;
   const urlErrorBanner = document.getElementById("url-error-banner");
   const urlErrorText = document.getElementById("url-error-text");
 
@@ -138,6 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
       lblMethodologyTitle: "أساس سير العمل:",
       urlPlaceholder: "https://example.com",
       btnStartAudit: "بدء الفحص المنهجي الشامل",
+      btnCancelAudit: "إلغاء الفحص",
+      btnCancellingAudit: "جارٍ إلغاء الفحص...",
+      auditCancelled: "تم إلغاء عملية الفحص بناءً على طلبك.",
       btnAuditAnother: "فحص هدف آخر",
       lblDropzone: "انقر لاختيار حزمة أو كود مصدري للفحص المحلي (.zip, .apk, .deb, source files)",
       lblDropzoneHelp: "فحوصات ساكنة محلية للشفرة والإعدادات؛ التغطية محدودة",
@@ -221,6 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
       lblMethodologyTitle: "Workflow Basis:",
       urlPlaceholder: "https://example.com",
       btnStartAudit: "Start Comprehensive Audit",
+      btnCancelAudit: "Cancel Audit",
+      btnCancellingAudit: "Cancelling...",
+      auditCancelled: "Audit scan was cancelled by user.",
       btnAuditAnother: "Audit Another Target",
       lblDropzone: "Click to select a local package or source code (.zip, .apk, .deb, source files)",
       lblDropzoneHelp: "Local static checks for source code and configurations; scoped coverage",
@@ -322,6 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setText("lbl-methodology-title", dict.lblMethodologyTitle);
 
     setText("txt-btn-start", activeProjectId ? dict.btnAuditAnother : dict.btnStartAudit);
+    setText("txt-btn-cancel", dict.btnCancelAudit);
     setText("lbl-dropzone", dict.lblDropzone);
     setText("lbl-dropzone-help", dict.lblDropzoneHelp);
     setText("txt-btn-upload", dict.btnUploadAudit);
@@ -790,6 +799,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       resetDashboardState();
 
+      if (btnCancelAudit) {
+        btnCancelAudit.style.display = "inline-flex";
+        btnCancelAudit.disabled = false;
+        setText("txt-btn-cancel", i18n[currentLang].btnCancelAudit);
+      }
+      currentAuditAbortController = new AbortController();
+
       btnStartAudit.disabled = true;
       btnStartAudit.innerText = currentLang === "ar" ? "جارٍ الفحص..." : "Scanning...";
       if (scanStatus) {
@@ -825,6 +841,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const res = await fetch("/api/audit/start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: currentAuditAbortController.signal,
           body: JSON.stringify({
             target_url: url,
             target_type: currentScope,
@@ -874,15 +891,74 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (err) {
         stopLiveAuditTimer(null, false);
         stopPtesProgression();
-        log(`[ERROR] Audit execution failed: ${err.message}`, "danger");
-        showUrlError(err.message);
+        const isAbort = err.name === "AbortError" ||
+          String(err.message).toLowerCase().includes("abort") ||
+          String(err.message).toLowerCase().includes("cancelled") ||
+          String(err.message).includes("إلغاء");
+
+        if (isAbort) {
+          log(`[CANCELLED] ${i18n[currentLang].auditCancelled}`, "warn");
+          if (scanStatus) {
+            scanStatus.dataset.idle = "true";
+            scanStatus.innerText = i18n[currentLang].auditCancelled;
+          }
+        } else {
+          log(`[ERROR] Audit execution failed: ${err.message}`, "danger");
+          showUrlError(err.message);
+          if (scanStatus) {
+            scanStatus.dataset.idle = "true";
+            scanStatus.innerText = i18n[currentLang].statusWaiting;
+          }
+        }
         btnStartAudit.disabled = false;
         btnStartAudit.innerText = i18n[currentLang].btnStartAudit;
-        if (scanStatus) {
-          scanStatus.dataset.idle = "true";
-          scanStatus.innerText = i18n[currentLang].statusWaiting;
+      } finally {
+        if (btnCancelAudit) {
+          btnCancelAudit.style.display = "none";
+          btnCancelAudit.disabled = false;
+          setText("txt-btn-cancel", i18n[currentLang].btnCancelAudit);
         }
+        currentAuditAbortController = null;
       }
+    });
+  }
+
+  // Live Scan Cancellation Handler
+  if (btnCancelAudit) {
+    btnCancelAudit.addEventListener("click", async () => {
+      btnCancelAudit.disabled = true;
+      setText("txt-btn-cancel", i18n[currentLang].btnCancellingAudit);
+      log(`[CANCEL] ${currentLang === "ar" ? "جارٍ إرسال إشارة إلغاء الفحص..." : "Sending cancel signal..."}`, "warn");
+
+      // 1. Abort the browser fetch signal immediately
+      if (currentAuditAbortController) {
+        try {
+          currentAuditAbortController.abort();
+        } catch (_) {}
+      }
+
+      // 2. Notify backend to terminate all worker loops and gateway requests
+      try {
+        await fetch("/api/audit/cancel", { method: "POST" });
+      } catch (_) {}
+
+      // 3. Reset UI state cleanly
+      stopLiveAuditTimer(null, false);
+      stopPtesProgression();
+      if (btnCancelAudit) {
+        btnCancelAudit.style.display = "none";
+        btnCancelAudit.disabled = false;
+        setText("txt-btn-cancel", i18n[currentLang].btnCancelAudit);
+      }
+      if (btnStartAudit) {
+        btnStartAudit.disabled = false;
+        btnStartAudit.innerText = i18n[currentLang].btnStartAudit;
+      }
+      if (scanStatus) {
+        scanStatus.dataset.idle = "true";
+        scanStatus.innerText = i18n[currentLang].auditCancelled;
+      }
+      log(`[CANCEL] ${i18n[currentLang].auditCancelled}`, "warn");
     });
   }
 

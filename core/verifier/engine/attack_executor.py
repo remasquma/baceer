@@ -54,6 +54,8 @@ class AttackExecutor:
         outcomes = []
 
         for action in actions:
+            if getattr(client, "gateway", None) and client.gateway.is_cancelled():
+                break
             start_t = time.time()
             endpoint = action.target_endpoint
             payload = action.test_payload

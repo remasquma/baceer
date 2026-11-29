@@ -115,6 +115,8 @@ class DeepSpider:
                 self._add_injection_point(k, v, "GET", self.clean_base, False)
 
         while queue and len(self.visited) < self.max_pages:
+            if getattr(client, "gateway", None) and client.gateway.is_cancelled():
+                break
             current_url, depth = queue.pop(0)
             clean_curr = current_url.split("#")[0].strip()
             if clean_curr in self.visited:

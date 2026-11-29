@@ -429,6 +429,24 @@ def map_standards_metadata(v_title: str, cwe_id: str) -> Dict[str, Any]:
         "cis_ctrl": "CIS Control 4: Secure Configuration"
     }
 
+# Registry for active audit orchestrators to enable live cancellation
+active_scans: Set[AuditOrchestrator] = set()
+
+@app.post("/api/audit/cancel")
+async def cancel_audit():
+    """إلغاء جميع عمليات الفحص الجارية فوراً."""
+    cancelled = len(active_scans)
+    for orch in list(active_scans):
+        try:
+            orch.cancel()
+        except Exception as e:
+            logger.error(f"Error cancelling orchestrator: {e}")
+    return {
+        "status": "cancelled",
+        "count": cancelled,
+        "detail": "تم إرسال إشارة إلغاء الفحص بنجاح."
+    }
+
 # 2. بدء فحص رابط عن بعد (Remote Web Audit)
 @app.post("/api/audit/start")
 async def start_audit(req: AuditRequest, db: Session = Depends(get_db)):
@@ -537,13 +555,28 @@ async def start_audit(req: AuditRequest, db: Session = Depends(get_db)):
         auto_reauth=True
     )
     # تشغيل دورة الفحص الشاملة مع دعم الجلسات والمصادقة واستيراد مواصفات APIs
-    report = await active_orchestrator.run_full_audit(
-        target_url,
-        auth_config=auth_cfg,
-        api_spec_content=req.api_spec_content,
-        secondary_auth_headers=req.secondary_auth_headers,
-        secondary_resource_url=req.secondary_resource_url,
-    )
+    active_scans.add(active_orchestrator)
+    try:
+        report = await active_orchestrator.run_full_audit(
+            target_url,
+            auth_config=auth_cfg,
+            api_spec_content=req.api_spec_content,
+            secondary_auth_headers=req.secondary_auth_headers,
+            secondary_resource_url=req.secondary_resource_url,
+        )
+    except asyncio.CancelledError:
+        logger.info(f"Audit cancelled by user for target: {target_url}")
+        try:
+            db.delete(proj)
+            db.commit()
+        except Exception:
+            db.rollback()
+        raise HTTPException(
+            status_code=499,
+            detail="تم إلغاء عملية الفحص بناءً على طلب المستخدم (Scan cancelled by user)."
+        )
+    finally:
+        active_scans.discard(active_orchestrator)
 
     # حفظ الثغرات المؤكدة بالـ PoC مع تطبيق المعايير الدقيقة
     created_vulns = []

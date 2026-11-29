@@ -41,6 +41,19 @@ class AuditOrchestrator:
         self.attack_agent = LocalAttackAgent()
         self.local_advisor = LocalForensicAdvisor()
         self.local_tech_analyzer = LocalTechAnalyzer()
+        self.gateway: Optional[RequestGateway] = None
+        self._cancelled: bool = False
+
+    def cancel(self):
+        """Signals active and future requests to terminate immediately."""
+        self._cancelled = True
+        if self.gateway:
+            self.gateway.cancel_scan()
+
+    def check_cancelled(self):
+        """Raises asyncio.CancelledError if the audit has been cancelled."""
+        if self._cancelled or (self.gateway and self.gateway.is_cancelled()):
+            raise asyncio.CancelledError("Audit scan was cancelled by user.")
 
     async def run_full_audit(
         self,
@@ -84,6 +97,8 @@ class AuditOrchestrator:
             max_concurrency=self.config.max_concurrent_requests,
             user_agent=self.config.user_agent,
         )
+        self.gateway = gateway
+        self.check_cancelled()
         async with GatewayAsyncClient(gateway, headers=client_headers) as client:
             # تنفيذ المصادقة الآلية للنماذج إن وجدت
             if auth_mgr.config.auth_type.lower() == "form_login":
@@ -121,6 +136,7 @@ class AuditOrchestrator:
             fingerprint = await self.local_tech_analyzer.classify_deep_tech(
                 target_url, headers, html
             )
+            self.check_cancelled()
 
             # المرحلة 2: بناء خطة الفحص التكيفية
             notify(f"المرحلة 2: توليد خطة الفحص المخصصة لـ ({fingerprint.inferred_site_type})...", 35)
@@ -185,6 +201,7 @@ class AuditOrchestrator:
                 target_url, probe_logs
             )
             recon_findings.extend(anomalies)
+            self.check_cancelled()
 
             # المرحلة 4: استكشاف نقاط الإدخال والزحف العميق عبر الصفحات والنماذج
             notify("المرحلة 4: تشغيل الزاحف الذكي لاستكشاف كافة الصفحات والنماذج ومعاملات الموقع...", 60)
@@ -254,6 +271,7 @@ class AuditOrchestrator:
             attack_strategy = await self.attack_agent.synthesize_targeted_attacks(
                 target_url, fingerprint, recon_findings, surface=surface
             )
+            self.check_cancelled()
 
             # المرحلة 5: [التنفيذ الفعلي] إطلاق مصفوفة الهجمات عبر الشبكة وتأكيد الـ PoC
             notify(f"المرحلة 5: [تنفيذ فعلي] إطلاق {len(attack_strategy.actions)} هجمات نوعية وحقن حقيقي للحمولات...", 80)
@@ -385,6 +403,7 @@ class AuditOrchestrator:
 
             # حساب مؤشر الخطورة CVSS المحدث
             overall_risk = CVSSCalculator.calculate_overall_risk(verified_vulns)
+            self.check_cancelled()
 
             # المرحلة 6: صياغة التقرير الجنائي بالذكاء الاصطناعي
             notify("المرحلة 6: استدعاء الذكاء الاصطناعي لصياغة التقرير الجنائي النهائي...", 90)
