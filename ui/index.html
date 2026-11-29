@@ -108,7 +108,11 @@
         </div>
 
         <div class="topbar-right">
-          <!-- Quick Export & Benchmark Actions -->
+          <!-- Guide Tour & Quick Export Actions -->
+          <button id="btn-start-tour" class="topbar-action-btn" title="دليل المنصة والجولة التعريفية">
+            <span style="font-weight: 800; font-family: monospace; font-size: 13px; margin-inline-end: 4px;">?</span>
+            <span id="txt-btn-tour">الجولة التعريفية</span>
+          </button>
           <button id="btn-owasp-benchmark" class="topbar-action-btn benchmark">
             <span>نتائج الاختبار الاصطناعي</span>
           </button>
@@ -168,6 +172,14 @@
             </button>
           </div>
 
+          <!-- Sample Test Targets Row -->
+          <div id="sample-targets-row" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+            <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted);" id="lbl-sample-targets">أهداف تجريبية موصى بها:</span>
+            <button type="button" class="sample-target-pill" data-url="http://demo.testfire.net">demo.testfire.net</button>
+            <button type="button" class="sample-target-pill" data-url="https://remasquma.com">remasquma.com</button>
+            <button type="button" class="sample-target-pill" data-url="https://portswigger.net/web-security/all-labs">portswigger labs</button>
+          </div>
+
           <!-- Real-Time URL Validation Error Banner -->
           <div id="url-error-banner" style="display: none; margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #f87171; font-size: 13px; font-weight: 600; line-height: 1.5; align-items: center; gap: 8px;">
             <span style="font-weight: 800; font-family: monospace;">[!]</span>
@@ -175,9 +187,9 @@
           </div>
 
           <!-- Enterprise Advanced Scan Options Collapsible -->
-          <details class="card" style="margin-top: 14px; padding: 12px 16px; background: var(--bg-card-subtle); border: 1px solid var(--border-color);">
+          <details id="details-advanced-options" class="card" style="margin-top: 14px; padding: 12px 16px; background: var(--bg-card-subtle); border: 1px solid var(--border-color);">
             <summary style="cursor: pointer; font-size: 12px; font-weight: 700; color: var(--accent-primary); outline: none;">
-              خيارات الفحص المتقدم: المصادقة (Authenticated Scanning) واستيراد مواصفات APIs (OpenAPI / Postman / GraphQL)
+              <span id="txt-advanced-summary">هل تريد فحصاً متقدماً لموقعك؟ (خيارات المصادقة واستيراد مواصفات APIs)</span>
             </summary>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; font-size: 11px;">
               <label style="grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);">
@@ -556,6 +568,26 @@
     });
   </script>
 
-  <script src="js/dashboard.js?v=20261122_v10"></script>
+  <!-- Interactive App Walkthrough Overlay & Card -->
+  <div id="baceer-tour-overlay" class="baceer-tour-backdrop" style="display: none;"></div>
+  <div id="baceer-tour-popover" class="baceer-tour-card" style="display: none;" role="dialog" aria-modal="true">
+    <div class="tour-card-header">
+      <div class="tour-step-badge" id="tour-step-badge">الخطوة 1 من 6</div>
+      <button id="btn-tour-close" class="tour-close-btn" title="إغلاق">&times;</button>
+    </div>
+    <div class="tour-card-body">
+      <h3 class="tour-card-title" id="tour-card-title"></h3>
+      <div class="tour-card-content" id="tour-card-content"></div>
+    </div>
+    <div class="tour-card-footer">
+      <button id="btn-tour-skip" class="tour-btn tour-btn-secondary">تخطي الشرح</button>
+      <div style="display: flex; gap: 8px;">
+        <button id="btn-tour-prev" class="tour-btn tour-btn-secondary" style="display: none;">السابق</button>
+        <button id="btn-tour-next" class="tour-btn tour-btn-primary">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js?v=20261122_v11"></script>
 </body>
 </html>

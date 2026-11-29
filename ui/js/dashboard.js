@@ -127,6 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
       themeToggleLight: "الوضع الفاتح",
       themeToggleDark: "الوضع الداكن",
       langToggle: "English",
+      btnTour: "الجولة التعريفية",
+      lblSampleTargets: "أهداف تجريبية موصى بها:",
+      txtAdvancedSummary: "هل تريد فحصاً متقدماً لموقعك؟ (خيارات المصادقة واستيراد مواصفات APIs)",
       btnBenchmark: "نتائج الاختبار الاصطناعي",
       btnExportPdf: "تصدير PDF",
       btnExportHtml: "معاينة HTML",
@@ -213,6 +216,9 @@ document.addEventListener("DOMContentLoaded", () => {
       themeToggleLight: "Light Mode",
       themeToggleDark: "Dark Mode",
       langToggle: "العربية",
+      btnTour: "User Guide",
+      lblSampleTargets: "Recommended test targets:",
+      txtAdvancedSummary: "Looking for advanced scanning? (Authentication & API imports)",
       btnBenchmark: "Benchmark Results",
       btnExportPdf: "Export PDF",
       btnExportHtml: "Preview HTML",
@@ -305,6 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Topbar Action Buttons
+    setText("txt-btn-tour", dict.btnTour);
     if (btnExportPdf) btnExportPdf.innerHTML = `<span>${dict.btnExportPdf}</span>`;
     if (btnExportHtml) btnExportHtml.innerHTML = `<span>${dict.btnExportHtml}</span>`;
     if (btnExportSarif) btnExportSarif.innerHTML = `<span>${dict.btnExportSarif}</span>`;
@@ -328,6 +335,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modeRemote) modeRemote.innerText = dict.modeRemote;
     if (modeLocal) modeLocal.innerText = dict.modeLocal;
     setText("lbl-methodology-title", dict.lblMethodologyTitle);
+    setText("lbl-sample-targets", dict.lblSampleTargets);
+    setText("txt-advanced-summary", dict.txtAdvancedSummary);
 
     setText("txt-btn-start", activeProjectId ? dict.btnAuditAnother : dict.btnStartAudit);
     setText("txt-btn-cancel", dict.btnCancelAudit);
@@ -1435,4 +1444,274 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // =========================================================================
+  // 12. Interactive App Walkthrough & Spotlight Tour Controller
+  // =========================================================================
+  const tourOverlay = document.getElementById("baceer-tour-overlay");
+  const tourPopover = document.getElementById("baceer-tour-popover");
+  const tourStepBadge = document.getElementById("tour-step-badge");
+  const tourCardTitle = document.getElementById("tour-card-title");
+  const tourCardContent = document.getElementById("tour-card-content");
+  const btnTourClose = document.getElementById("btn-tour-close");
+  const btnTourSkip = document.getElementById("btn-tour-skip");
+  const btnTourPrev = document.getElementById("btn-tour-prev");
+  const btnTourNext = document.getElementById("btn-tour-next");
+  const btnStartTour = document.getElementById("btn-start-tour");
+
+  let currentTourIndex = 0;
+  let activeSpotlightEl = null;
+
+  const tourSteps = {
+    ar: [
+      {
+        elementId: "section-target",
+        title: "تحديد نطاق الهدف وخيارات الفحص المتقدم",
+        content: "أدخل هنا رابط الموقع المراد فحصه، أو انقر على أحد الأهداف التجريبية الموصى بها في الأسفل لاختياره فوراً.",
+        highlight: "هل تريد فحصاً متقدماً لموقعك؟ انقر على خيارات الفحص المتقدم بالأسفل لتمرير جلسات المصادقة (Tokens / Cookies) أو استيراد مواصفات APIs."
+      },
+      {
+        elementId: "panel-remote-input",
+        title: "بدء الفحص وتتبع الزمن ومرحلة الاختبار",
+        content: "اضغط زر «بدء الفحص المنهجي الشامل» لإطلاق المحرك، أو زر «إلغاء الفحص» في أي وقت للتراجع الفوري وإيقاف كافة العمليات الجارية.",
+        highlight: "معلومة هامة: يستغرق الحصول على نتائج الفحص الشامل واختبار الذكاء الاصطناعي حوالي 8 دقائق لإتمام التحقق العملي بدقة متناهية."
+      },
+      {
+        elementId: "ai-attacks-panel",
+        title: "مصفوفة الهجمات المنفذة حياً",
+        content: "هذه الهجمات التي يتم تنفيذها حياً لاختبار مناعة الموقع ضد الحمولات الهجومية، حيث يوثق المحرك كل حمولة ومسار ونتيجة الاستجابة وحالة الإثبات.",
+        highlight: "يتم تفعيل هذا القسم تلقائياً أثناء تنفيذ الفحص المباشر لعرض قياسات نماذج الذكاء الاصطناعي."
+      },
+      {
+        elementId: "section-terminal",
+        title: "الطرفية المباشرة وسجل العمليات اللحظي",
+        content: "سجل العمليات اللحظي الذي يرصد كافة الاستجابات والطلبات الشبكية والاستدلال الأمني خطوة بخطوة أثناء دورة حياة الفحص.",
+        highlight: "يوفر تتبعاً شفافاً للأحداث وحالات استجابة HTTP لضمان موثوقية الفحص الجنائي."
+      },
+      {
+        elementId: "section-vulns",
+        title: "سجل الثغرات المكتشفة والملخص الجنائي",
+        content: "سجل النتائج والثغرات الأمنية المؤكدة بالدليل التجريبي الملموس (PoC) والمربوطة بمعايير CWE و MITRE ATT&CK، يليه ملخص التقرير الجنائي المولد بالذكاء الاصطناعي.",
+        highlight: "كل ثغرة مؤكدة تتضمن تفاصيل الهجوم المباشر وتوصيات المعالجة الدقيقة."
+      },
+      {
+        elementId: "btn-start-tour",
+        title: "تصدير التقرير النهائي وإعادة الجولة",
+        content: "بعد اكتمال الفحص، يمكنك تصدير تقريرك الفني الموثق بصيغة PDF مهنية، أو بصيغة SARIF 2.1.0 القياسية لتكامل CI/CD، أو معاينته كـ HTML.",
+        highlight: "يمكنك الضغط على زر «الجولة التعريفية (?)» في أي وقت لإعادة استعراض دليل استخدام المنصة."
+      }
+    ],
+    en: [
+      {
+        elementId: "section-target",
+        title: "Target Scope & Advanced Configuration",
+        content: "Enter the target URL to audit, or click any of the recommended sample targets below to auto-fill immediately.",
+        highlight: "Need an advanced audit? Expand the Advanced Options below to supply authentication sessions (Tokens / Cookies) or import API schemas."
+      },
+      {
+        elementId: "panel-remote-input",
+        title: "Initiate Audit & Execution Latency",
+        content: "Click 'Start Comprehensive Audit' to trigger the engine, or 'Cancel Audit' at any moment to abort immediately.",
+        highlight: "Important Notice: Obtaining comprehensive scan findings and AI model inference takes approximately 8 minutes for rigorous verification."
+      },
+      {
+        elementId: "ai-attacks-panel",
+        title: "Targeted Adversarial Attacks Matrix",
+        content: "These are the live attacks executed against the target to verify resilience, documenting payloads, endpoints, HTTP codes, and proof of exploit.",
+        highlight: "This panel activates dynamically during the scan to display real-time AI telemetry."
+      },
+      {
+        elementId: "section-terminal",
+        title: "Live Operations Terminal",
+        content: "A real-time forensic event log recording network exchanges, HTTP responses, and cognitive inferences throughout the audit lifecycle.",
+        highlight: "Provides verifiable forensic telemetry for every request sent."
+      },
+      {
+        elementId: "section-vulns",
+        title: "Vulnerability Inventory & AI Summary",
+        content: "A ledger of verified vulnerabilities substantiated with tangible Proof-of-Concept (PoC) mapped to CWE and MITRE ATT&CK, followed by the AI executive summary.",
+        highlight: "Every proven finding includes actionable remediation instructions."
+      },
+      {
+        elementId: "btn-start-tour",
+        title: "Report Export & Interactive Guide",
+        content: "Once finished, export your findings as a professional PDF, a standard SARIF 2.1.0 file for CI/CD, or preview as HTML.",
+        highlight: "You can click the 'User Guide (?)' button in the topbar anytime to replay this walkthrough."
+      }
+    ]
+  };
+
+  function positionTourPopover(targetEl) {
+    if (!tourPopover) return;
+    const popoverRect = tourPopover.getBoundingClientRect();
+    const popoverWidth = popoverRect.width || 440;
+    const popoverHeight = popoverRect.height || 220;
+    const margin = 16;
+
+    if (!targetEl) {
+      tourPopover.style.top = `calc(50% - ${popoverHeight / 2}px)`;
+      tourPopover.style.left = `calc(50% - ${popoverWidth / 2}px)`;
+      return;
+    }
+
+    const rect = targetEl.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    let top = rect.bottom + margin;
+    if (top + popoverHeight > viewportHeight - margin) {
+      top = rect.top - popoverHeight - margin;
+    }
+    if (top < margin) {
+      top = margin;
+    }
+
+    let left = rect.left + (rect.width / 2) - (popoverWidth / 2);
+    if (left < margin) left = margin;
+    if (left + popoverWidth > viewportWidth - margin) {
+      left = viewportWidth - popoverWidth - margin;
+    }
+
+    tourPopover.style.top = `${Math.round(top)}px`;
+    tourPopover.style.left = `${Math.round(left)}px`;
+  }
+
+  function showTourStep(index) {
+    const steps = tourSteps[currentLang] || tourSteps.ar;
+    if (index < 0 || index >= steps.length) {
+      closeTour();
+      return;
+    }
+
+    currentTourIndex = index;
+    const step = steps[index];
+
+    if (activeSpotlightEl) {
+      activeSpotlightEl.classList.remove("tour-spotlight-active");
+      if (activeSpotlightEl.dataset.tempTourDisplay === "true") {
+        activeSpotlightEl.style.display = "none";
+        delete activeSpotlightEl.dataset.tempTourDisplay;
+      }
+      activeSpotlightEl = null;
+    }
+
+    let targetEl = document.getElementById(step.elementId);
+    if (targetEl) {
+      if (step.elementId === "ai-attacks-panel" && targetEl.style.display === "none") {
+        targetEl.dataset.tempTourDisplay = "true";
+        targetEl.style.display = "block";
+      }
+      activeSpotlightEl = targetEl;
+      targetEl.classList.add("tour-spotlight-active");
+      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    if (tourStepBadge) {
+      const stepText = currentLang === "ar"
+        ? `الخطوة ${index + 1} من ${steps.length}`
+        : `Step ${index + 1} of ${steps.length}`;
+      tourStepBadge.innerText = stepText;
+    }
+    if (tourCardTitle) {
+      tourCardTitle.innerText = step.title;
+    }
+    if (tourCardContent) {
+      tourCardContent.innerHTML = `
+        <div>${step.content}</div>
+        ${step.highlight ? `<div class="tour-highlight-box">${step.highlight}</div>` : ""}
+      `;
+    }
+
+    if (btnTourPrev) {
+      btnTourPrev.style.display = index > 0 ? "inline-block" : "none";
+      btnTourPrev.innerText = currentLang === "ar" ? "السابق" : "Previous";
+    }
+    if (btnTourNext) {
+      const isLast = index === steps.length - 1;
+      btnTourNext.innerText = isLast
+        ? (currentLang === "ar" ? "إنهاء الجولة" : "Finish")
+        : (currentLang === "ar" ? "التالي" : "Next");
+    }
+    if (btnTourSkip) {
+      btnTourSkip.innerText = currentLang === "ar" ? "تخطي الشرح" : "Skip Guide";
+    }
+
+    if (tourOverlay) {
+      tourOverlay.style.display = "block";
+      setTimeout(() => tourOverlay.classList.add("active"), 10);
+    }
+    if (tourPopover) {
+      tourPopover.style.display = "block";
+      setTimeout(() => positionTourPopover(targetEl), 60);
+    }
+  }
+
+  function nextTourStep() {
+    const steps = tourSteps[currentLang] || tourSteps.ar;
+    if (currentTourIndex < steps.length - 1) {
+      showTourStep(currentTourIndex + 1);
+    } else {
+      closeTour();
+    }
+  }
+
+  function prevTourStep() {
+    if (currentTourIndex > 0) {
+      showTourStep(currentTourIndex - 1);
+    }
+  }
+
+  function closeTour() {
+    if (activeSpotlightEl) {
+      activeSpotlightEl.classList.remove("tour-spotlight-active");
+      if (activeSpotlightEl.dataset.tempTourDisplay === "true") {
+        activeSpotlightEl.style.display = "none";
+        delete activeSpotlightEl.dataset.tempTourDisplay;
+      }
+      activeSpotlightEl = null;
+    }
+    if (tourOverlay) {
+      tourOverlay.classList.remove("active");
+      setTimeout(() => tourOverlay.style.display = "none", 250);
+    }
+    if (tourPopover) {
+      tourPopover.style.display = "none";
+    }
+    localStorage.setItem("baceer_tour_completed", "true");
+  }
+
+  if (btnTourNext) btnTourNext.addEventListener("click", nextTourStep);
+  if (btnTourPrev) btnTourPrev.addEventListener("click", prevTourStep);
+  if (btnTourSkip) btnTourSkip.addEventListener("click", closeTour);
+  if (btnTourClose) btnTourClose.addEventListener("click", closeTour);
+  if (tourOverlay) tourOverlay.addEventListener("click", closeTour);
+  if (btnStartTour) btnStartTour.addEventListener("click", () => showTourStep(0));
+
+  window.addEventListener("resize", () => {
+    if (tourPopover && tourPopover.style.display !== "none") {
+      const steps = tourSteps[currentLang] || tourSteps.ar;
+      const step = steps[currentTourIndex];
+      const targetEl = step ? document.getElementById(step.elementId) : null;
+      positionTourPopover(targetEl);
+    }
+  });
+
+  // Check First-Time Visit
+  if (!localStorage.getItem("baceer_tour_completed")) {
+    setTimeout(() => {
+      showTourStep(0);
+    }, 900);
+  }
+
+  // Sample Targets Pills Click Listener
+  document.querySelectorAll(".sample-target-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      const url = pill.getAttribute("data-url");
+      if (targetUrlInput && url) {
+        targetUrlInput.value = url;
+        clearUrlError();
+        targetUrlInput.focus();
+      }
+    });
+  });
 });
