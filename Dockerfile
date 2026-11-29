@@ -4,6 +4,7 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV BASEERA_CLOUD_MODE=1
+ENV BACEER_MODAL_API_URL=https://remasquma--baceer-ai-api-fastapi-app.us-east.modal.run
 ENV PORT=7860
 
 WORKDIR /app

@@ -9,7 +9,7 @@ import json
 import httpx
 from urllib.parse import parse_qs, urlsplit
 from dataclasses import dataclass
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from core.ai.attack_agent import TargetedAttackAction
 from core.verifier.engine.sql_detector import SQLDetector
 from core.verifier.engine.xss_detector import XSSDetector

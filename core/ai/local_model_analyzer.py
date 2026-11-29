@@ -148,7 +148,11 @@ class HanadiModelClassifier:
             "distilroberta": "v2" if "v2" in chosen_distilroberta else "v1",
             "lightgbm": "v3" if os.path.isfile(self.lgbm_v3_path) else "v1",
         }
-        self.modal_url = (os.environ.get("BACEER_MODAL_API_URL") or os.environ.get("MODAL_AI_URL") or "").rstrip("/")
+        self.modal_url = (
+            os.environ.get("BACEER_MODAL_API_URL")
+            or os.environ.get("MODAL_AI_URL")
+            or "https://remasquma--baceer-ai-api-fastapi-app.us-east.modal.run"
+        ).rstrip("/")
         self.is_loaded = False
         self._model = None
         self._tokenizer = None
