@@ -312,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Topbar Action Buttons
     setText("txt-btn-tour", dict.btnTour);
+    setText("txt-sidebar-tour", `${dict.btnTour} (?)`);
     if (btnExportPdf) btnExportPdf.innerHTML = `<span>${dict.btnExportPdf}</span>`;
     if (btnExportHtml) btnExportHtml.innerHTML = `<span>${dict.btnExportHtml}</span>`;
     if (btnExportSarif) btnExportSarif.innerHTML = `<span>${dict.btnExportSarif}</span>`;
@@ -1458,6 +1459,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnTourPrev = document.getElementById("btn-tour-prev");
   const btnTourNext = document.getElementById("btn-tour-next");
   const btnStartTour = document.getElementById("btn-start-tour");
+  const btnSidebarTour = document.getElementById("btn-sidebar-tour");
 
   let currentTourIndex = 0;
   let activeSpotlightEl = null;
@@ -1543,6 +1545,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function positionTourPopover(targetEl) {
     if (!tourPopover) return;
+
+    // Mobile phones: dock card at bottom of viewport for optimal readability and touch control
+    if (window.innerWidth <= 640) {
+      tourPopover.style.top = "";
+      tourPopover.style.bottom = "14px";
+      tourPopover.style.left = "12px";
+      tourPopover.style.right = "12px";
+      return;
+    }
+
     const popoverRect = tourPopover.getBoundingClientRect();
     const popoverWidth = popoverRect.width || 440;
     const popoverHeight = popoverRect.height || 220;
@@ -1551,6 +1563,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!targetEl) {
       tourPopover.style.top = `calc(50% - ${popoverHeight / 2}px)`;
       tourPopover.style.left = `calc(50% - ${popoverWidth / 2}px)`;
+      tourPopover.style.bottom = "";
+      tourPopover.style.right = "";
       return;
     }
 
@@ -1574,6 +1588,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tourPopover.style.top = `${Math.round(top)}px`;
     tourPopover.style.left = `${Math.round(left)}px`;
+    tourPopover.style.bottom = "";
+    tourPopover.style.right = "";
   }
 
   function showTourStep(index) {
@@ -1603,7 +1619,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       activeSpotlightEl = targetEl;
       targetEl.classList.add("tour-spotlight-active");
-      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      const scrollBlock = window.innerWidth <= 640 ? "start" : "center";
+      targetEl.scrollIntoView({ behavior: "smooth", block: scrollBlock });
     }
 
     if (tourStepBadge) {
@@ -1686,6 +1703,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnTourClose) btnTourClose.addEventListener("click", closeTour);
   if (tourOverlay) tourOverlay.addEventListener("click", closeTour);
   if (btnStartTour) btnStartTour.addEventListener("click", () => showTourStep(0));
+  if (btnSidebarTour) {
+    btnSidebarTour.addEventListener("click", () => {
+      const sidebar = document.getElementById("app-sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      if (sidebar) sidebar.classList.remove("open");
+      if (overlay) overlay.classList.remove("show");
+      showTourStep(0);
+    });
+  }
 
   window.addEventListener("resize", () => {
     if (tourPopover && tourPopover.style.display !== "none") {
