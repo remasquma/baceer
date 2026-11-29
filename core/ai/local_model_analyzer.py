@@ -525,6 +525,132 @@ class HanadiModelClassifier:
                 raise RuntimeError(f"Modal returned HTTP status {resp.status}")
             return json.loads(resp.read().decode("utf-8"))
 
+    def evaluate_multi_model_batch(
+        self,
+        parameter_text: Optional[str] = None,
+        code_payload_text: Optional[str] = None,
+        http_request_data: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Dict[str, Any]]:
+        """
+        تقييم مجمّع للنماذج الثلاثة في طلب Modal واحد (Phase 1 Batch Optimization).
+        تحافظ على العزل التام بين النماذج وتعيد نفس بنية المخرجات المعتمدة.
+        """
+        results: Dict[str, Dict[str, Any]] = {}
+
+        if self.modal_url:
+            batch_payload = {}
+            if parameter_text is not None:
+                batch_payload["lightgbm"] = {"text": parameter_text}
+            if code_payload_text is not None:
+                batch_payload["codebert"] = {"code": code_payload_text}
+            if http_request_data is not None:
+                batch_payload["distilroberta"] = http_request_data
+
+            try:
+                raw_batch = self._call_modal_endpoint("/predict/batch", batch_payload)
+                raw_results = raw_batch.get("results", {})
+                raw_errors = raw_batch.get("errors", {})
+
+                # 1. LightGBM
+                if parameter_text is not None:
+                    if "lightgbm" in raw_results:
+                        res = raw_results["lightgbm"]
+                        is_mal = bool(res.get("is_malicious", False))
+                        mal_prob = float(res.get("malicious_probability", 0.0))
+                        safe_prob = float(res.get("safe_probability", 1.0))
+                        conf = round(max(mal_prob, safe_prob) * 100, 1)
+                        results["lightgbm"] = {
+                            "model": "lightgbm",
+                            "model_identifier": "lightgbm",
+                            "version": "v3",
+                            "status": "INFERENCE_SUCCESS",
+                            "task": "HTTP_PARAMETER_AND_PAYLOAD_CLASSIFICATION",
+                            "predicted_class": 1 if is_mal else 0,
+                            "is_malicious": is_mal,
+                            "confidence": conf,
+                            "malicious_probability": mal_prob,
+                            "safe_probability": safe_prob,
+                            "probability": mal_prob,
+                            "execution_source": "modal_cloud",
+                        }
+                    else:
+                        err = raw_errors.get("lightgbm", "No result returned from batch")
+                        results["lightgbm"] = {"status": "INFERENCE_FAILED", "error": str(err)}
+
+                # 2. CodeBERT
+                if code_payload_text is not None:
+                    if "codebert" in raw_results:
+                        res = raw_results["codebert"]
+                        is_mal = bool(res.get("is_malicious", False))
+                        mal_prob = float(res.get("malicious_probability", 0.0))
+                        safe_prob = float(res.get("safe_probability", 1.0))
+                        results["codebert"] = {
+                            "model": "codebert",
+                            "model_identifier": "codebert",
+                            "version": "v3",
+                            "status": "INFERENCE_SUCCESS",
+                            "task": "CODE_AND_INJECTION_PAYLOAD_CLASSIFICATION",
+                            "predicted_class": 1 if is_mal else 0,
+                            "predicted_label": "MALICIOUS" if is_mal else "BENIGN",
+                            "is_malicious": is_mal,
+                            "malicious_probability": mal_prob,
+                            "safe_probability": safe_prob,
+                            "confidence": mal_prob if is_mal else safe_prob,
+                            "execution_source": "modal_cloud",
+                        }
+                    else:
+                        err = raw_errors.get("codebert", "No result returned from batch")
+                        results["codebert"] = {"status": "INFERENCE_FAILED", "error": str(err)}
+
+                # 3. DistilRoBERTa
+                if http_request_data is not None:
+                    if "distilroberta" in raw_results:
+                        res = raw_results["distilroberta"]
+                        is_mal = bool(res.get("is_malicious", False))
+                        mal_prob = float(res.get("malicious_probability", 0.0))
+                        safe_prob = float(res.get("safe_probability", 1.0))
+                        top_cat = res.get("top_attack_category")
+                        attack_probs = res.get("attack_probabilities", {})
+                        results["distilroberta"] = {
+                            "model": "distilroberta",
+                            "model_identifier": "distilroberta",
+                            "version": "v2",
+                            "status": "INFERENCE_SUCCESS",
+                            "task": "FULL_HTTP_REQUEST_SECURITY_CLASSIFICATION",
+                            "predicted_class": 1 if is_mal else 0,
+                            "predicted_class_label": "MALICIOUS" if is_mal else "BENIGN",
+                            "is_malicious": is_mal,
+                            "malicious_probability": mal_prob,
+                            "safe_probability": safe_prob,
+                            "top_attack_category": top_cat,
+                            "attack_category_probabilities": attack_probs,
+                            "execution_source": "modal_cloud",
+                        }
+                    else:
+                        err = raw_errors.get("distilroberta", "No result returned from batch")
+                        results["distilroberta"] = {"status": "INFERENCE_FAILED", "error": str(err)}
+
+                return results
+            except Exception as exc:
+                logger.warning("Modal batch call failed: %s (falling back to individual evaluations)", exc)
+
+        # Fallback إلى الاستدعاءات الفردية العادية إذا فشل الـ Batch
+        if parameter_text is not None:
+            results["lightgbm"] = self.score_parameter(parameter_text)
+        if code_payload_text is not None:
+            results["codebert"] = self.score_code_payload(code_payload_text)
+        if http_request_data is not None:
+            results["distilroberta"] = self.score_full_http(
+                method=http_request_data.get("method", "GET"),
+                path=http_request_data.get("path", "/"),
+                query=http_request_data.get("query", ""),
+                headers=http_request_data.get("headers"),
+                cookies=http_request_data.get("cookies"),
+                body=http_request_data.get("body", ""),
+            )
+
+        return results
+
     def _try_load(self) -> None:
         if self.modal_url:
             logger.info("Baceer configured with Modal Cloud AI endpoint: %s", self.modal_url)
@@ -922,56 +1048,77 @@ class HanadiModelClassifier:
         NO model voting, NO probability averaging, NO ensemble blending.
         Each model provides its own distinct, observable, and isolated verdict.
         """
-        # 1. DistilRoBERTa V2 on the full HTTP transaction
-        try:
-            full_http_eval = self.score_full_http(
-                method=method, path=path, query=query, headers=headers, cookies=cookies, body=body
+        # 1. Parameter extraction for LightGBM
+        param_candidates = []
+        if query:
+            try:
+                for _, val in urllib.parse.parse_qsl(query, keep_blank_values=True):
+                    if val:
+                        param_candidates.append(val)
+            except Exception:
+                param_candidates.append(query)
+        if body and any(body.strip().startswith(c) for c in ("{", "[", "name=", "username=")):
+            param_candidates.append(body[:500])
+        param_text = " ".join(param_candidates) if param_candidates else (query or path)
+
+        # 2. Payload candidate extraction for CodeBERT
+        payload_candidate = body if (body and len(body.strip()) > 0) else (query or path)
+
+        # 3. Full HTTP dict for DistilRoBERTa
+        http_data = {
+            "method": method,
+            "path": path,
+            "query": query,
+            "headers": headers,
+            "cookies": cookies,
+            "body": body,
+        }
+
+        # Unified Batch evaluation if Modal is configured
+        if self.modal_url:
+            batch_eval = self.evaluate_multi_model_batch(
+                parameter_text=param_text,
+                code_payload_text=payload_candidate,
+                http_request_data=http_data,
             )
-        except Exception as exc:
-            logger.error("DistilRoBERTa evaluation in transaction audit failed: %s", exc)
-            full_http_eval = {
-                "model": "distilroberta",
-                "version": self.model_versions.get("distilroberta", "v2"),
-                "status": "INFERENCE_FAILED",
-                "error": str(exc),
-            }
+            full_http_eval = batch_eval.get("distilroberta", {})
+            param_eval = batch_eval.get("lightgbm", {})
+            code_eval = batch_eval.get("codebert", {})
+        else:
+            try:
+                full_http_eval = self.score_full_http(
+                    method=method, path=path, query=query, headers=headers, cookies=cookies, body=body
+                )
+            except Exception as exc:
+                logger.error("DistilRoBERTa evaluation in transaction audit failed: %s", exc)
+                full_http_eval = {
+                    "model": "distilroberta",
+                    "version": self.model_versions.get("distilroberta", "v2"),
+                    "status": "INFERENCE_FAILED",
+                    "error": str(exc),
+                }
 
-        # 2. Extract parameters and evaluate via LightGBM V3
-        try:
-            param_candidates = []
-            if query:
-                try:
-                    for _, val in urllib.parse.parse_qsl(query, keep_blank_values=True):
-                        if val:
-                            param_candidates.append(val)
-                except Exception:
-                    param_candidates.append(query)
-            if body and any(body.strip().startswith(c) for c in ("{", "[", "name=", "username=")):
-                param_candidates.append(body[:500])
+            try:
+                param_eval = self.score_parameter(param_text)
+            except Exception as exc:
+                logger.error("LightGBM parameter evaluation in transaction audit failed: %s", exc)
+                param_eval = {
+                    "model": "lightgbm",
+                    "version": self.model_versions.get("lightgbm", "v3"),
+                    "status": "INFERENCE_FAILED",
+                    "error": str(exc),
+                }
 
-            param_text = " ".join(param_candidates) if param_candidates else (query or path)
-            param_eval = self.score_parameter(param_text)
-        except Exception as exc:
-            logger.error("LightGBM parameter evaluation in transaction audit failed: %s", exc)
-            param_eval = {
-                "model": "lightgbm",
-                "version": self.model_versions.get("lightgbm", "v3"),
-                "status": "INFERENCE_FAILED",
-                "error": str(exc),
-            }
-
-        # 3. Extract payload candidate and evaluate via CodeBERT V3
-        try:
-            payload_candidate = body if (body and len(body.strip()) > 0) else (query or path)
-            code_eval = self.score_code_payload(payload_candidate)
-        except Exception as exc:
-            logger.error("CodeBERT payload evaluation in transaction audit failed: %s", exc)
-            code_eval = {
-                "model": "codebert",
-                "version": self.model_versions.get("codebert", "v3"),
-                "status": "INFERENCE_FAILED",
-                "error": str(exc),
-            }
+            try:
+                code_eval = self.score_code_payload(payload_candidate)
+            except Exception as exc:
+                logger.error("CodeBERT payload evaluation in transaction audit failed: %s", exc)
+                code_eval = {
+                    "model": "codebert",
+                    "version": self.model_versions.get("codebert", "v3"),
+                    "status": "INFERENCE_FAILED",
+                    "error": str(exc),
+                }
 
         return {
             "status": "TRANSACTION_AUDIT_COMPLETE",
@@ -1012,26 +1159,24 @@ class HanadiModelClassifier:
         model_results: Dict[str, Dict[str, Any]] = {}
 
         if self.modal_url and not self._transformer_models:
-            try:
-                cb_res = self.score_code_payload(safe_input)
+            batch_eval = self.evaluate_multi_model_batch(
+                parameter_text=safe_input,
+                code_payload_text=safe_input,
+                http_request_data={"method": "GET", "path": "/", "query": safe_input}
+            )
+            if "codebert" in batch_eval:
+                cb_res = batch_eval["codebert"]
                 cb_res["engine"] = "codebert_v3"
                 model_results["codebert"] = cb_res
-            except Exception as e:
-                logger.warning("Modal CodeBERT in score_text failed: %s", e)
-
-            try:
-                dr_res = self.score_full_http(method="GET", path="/", query=safe_input)
+            if "distilroberta" in batch_eval:
+                dr_res = batch_eval["distilroberta"]
                 dr_res["engine"] = "distilroberta_v2"
                 model_results["distilroberta"] = dr_res
-            except Exception as e:
-                logger.warning("Modal DistilRoBERTa in score_text failed: %s", e)
-
-            try:
-                lgbm_res = self.score_parameter(safe_input)
+            if "lightgbm" in batch_eval:
+                lgbm_res = batch_eval["lightgbm"]
                 lgbm_res["engine"] = "lightgbm_v3"
                 model_results["lightgbm"] = lgbm_res
-            except Exception as e:
-                logger.warning("Modal LightGBM in score_text failed: %s", e)
+            else:
                 lgbm_res = None
         else:
             for name, loaded in self._transformer_models.items():

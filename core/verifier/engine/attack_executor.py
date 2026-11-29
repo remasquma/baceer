@@ -505,32 +505,32 @@ class AttackExecutor:
             elapsed_ms = round((time.time() - start_t) * 1000, 2)
 
             # -------------------------------------------------------------
-            # Active Multi-Model AI Evaluation (Independent Pipeline)
+            # Active Multi-Model AI Evaluation (Independent Pipeline - Unified Batch)
             # -------------------------------------------------------------
             ai_telemetry = {}
             try:
-                # 1. LightGBM V3: Parameter & Payload evaluation
                 param_payload_input = f"{param_name}={payload}" if param_name else payload
-                ai_telemetry["lightgbm_v3"] = local_ai_classifier.score_parameter(param_payload_input)
+                parsed_ep = urlsplit(endpoint)
+                http_dict = {
+                    "method": http_method,
+                    "path": parsed_ep.path or "/",
+                    "query": parsed_ep.query,
+                    "body": post_body if isinstance(post_body, str) else "",
+                }
+
+                # استدعاء موحد للنماذج الثلاثة في طلب Batch واحد
+                batch_eval = local_ai_classifier.evaluate_multi_model_batch(
+                    parameter_text=param_payload_input,
+                    code_payload_text=payload,
+                    http_request_data=http_dict,
+                )
+
+                ai_telemetry["lightgbm_v3"] = batch_eval.get("lightgbm", {"status": "INFERENCE_FAILED", "error": "Missing batch output"})
+                ai_telemetry["codebert_v3"] = batch_eval.get("codebert", {"status": "INFERENCE_FAILED", "error": "Missing batch output"})
+                ai_telemetry["distilroberta_v2"] = batch_eval.get("distilroberta", {"status": "INFERENCE_FAILED", "error": "Missing batch output"})
             except Exception as e:
                 ai_telemetry["lightgbm_v3"] = {"status": "INFERENCE_FAILED", "error": str(e)}
-
-            try:
-                # 2. CodeBERT V3: Injection pattern and code payload evaluation
-                ai_telemetry["codebert_v3"] = local_ai_classifier.score_code_payload(payload)
-            except Exception as e:
                 ai_telemetry["codebert_v3"] = {"status": "INFERENCE_FAILED", "error": str(e)}
-
-            try:
-                # 3. DistilRoBERTa V2: Full HTTP request evaluation
-                parsed_ep = urlsplit(endpoint)
-                ai_telemetry["distilroberta_v2"] = local_ai_classifier.score_full_http(
-                    method=http_method,
-                    path=parsed_ep.path or "/",
-                    query=parsed_ep.query,
-                    body=post_body if isinstance(post_body, str) else "",
-                )
-            except Exception as e:
                 ai_telemetry["distilroberta_v2"] = {"status": "INFERENCE_FAILED", "error": str(e)}
 
             outcomes.append(AttackExecutionOutcome(
