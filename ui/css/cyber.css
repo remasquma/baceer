@@ -1514,9 +1514,38 @@ tbody tr:hover td {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
+/* Stacking context override when topbar actions are spotlighted */
+.app-topbar.tour-topbar-elevated,
+.app-topbar:has(.tour-spotlight-active) {
+  z-index: 10000 !important;
+}
+
+#topbar-actions-group.tour-spotlight-active {
+  position: relative !important;
+  z-index: 10001 !important;
+  background: rgba(10, 18, 32, 0.95) !important;
+  padding: 6px 12px !important;
+  border-radius: var(--radius-md) !important;
+  border: 1.5px solid #0ea5e9 !important;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.45), 0 0 30px rgba(14, 165, 233, 0.35) !important;
+}
+
+#topbar-actions-group.tour-spotlight-active .topbar-action-btn {
+  border-color: rgba(14, 165, 233, 0.6) !important;
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.25) !important;
+}
+
+#mobile-drawer-actions.tour-spotlight-active {
+  position: relative !important;
+  z-index: 10001 !important;
+  border: 1.5px solid #0ea5e9 !important;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.45), 0 0 30px rgba(14, 165, 233, 0.35) !important;
+  border-radius: var(--radius-md) !important;
+}
+
 .baceer-tour-card {
   position: fixed !important;
-  z-index: 10001 !important;
+  z-index: 10005 !important;
   bottom: 24px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;

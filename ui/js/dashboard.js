@@ -1506,7 +1506,7 @@ document.addEventListener("DOMContentLoaded", () => {
         highlight: "كل ثغرة مؤكدة تتضمن تفاصيل الهجوم المباشر وتوصيات المعالجة الدقيقة."
       },
       {
-        elementId: "btn-start-tour",
+        elementId: "topbar-actions-group",
         title: "تصدير التقرير النهائي وإعادة الجولة",
         content: "بعد اكتمال الفحص، يمكنك تصدير تقريرك الفني الموثق بصيغة PDF مهنية، أو بصيغة SARIF 2.1.0 القياسية لتكامل CI/CD، أو معاينته كـ HTML.",
         highlight: "يمكنك الضغط على زر «الجولة التعريفية (?)» في أي وقت لإعادة استعراض دليل استخدام المنصة."
@@ -1544,7 +1544,7 @@ document.addEventListener("DOMContentLoaded", () => {
         highlight: "Every proven finding includes actionable remediation instructions."
       },
       {
-        elementId: "btn-start-tour",
+        elementId: "topbar-actions-group",
         title: "Report Export & Interactive Guide",
         content: "Once finished, export your findings as a professional PDF, a standard SARIF 2.1.0 file for CI/CD, or preview as HTML.",
         highlight: "You can click the 'User Guide (?)' button in the topbar anytime to replay this walkthrough."
@@ -1571,10 +1571,35 @@ document.addEventListener("DOMContentLoaded", () => {
       activeSpotlightEl = null;
     }
 
-    let targetEl = document.getElementById(step.elementId);
-    if (step.elementId === "btn-start-tour" && window.innerWidth <= 768) {
-      targetEl = document.getElementById("btn-open-sidebar");
+    const topbar = document.querySelector(".app-topbar");
+    if (topbar) topbar.classList.remove("tour-topbar-elevated");
+
+    const sidebar = document.getElementById("app-sidebar");
+    const sidebarOverlay = document.getElementById("sidebar-overlay");
+    if (sidebar && sidebar.dataset.openedByTour === "true") {
+      sidebar.classList.remove("open");
+      if (sidebarOverlay) sidebarOverlay.classList.remove("show");
+      delete sidebar.dataset.openedByTour;
     }
+
+    let targetEl = document.getElementById(step.elementId);
+    if (step.elementId === "topbar-actions-group") {
+      if (window.innerWidth <= 768) {
+        // Mobile view: target mobile drawer actions and open sidebar drawer
+        targetEl = document.getElementById("mobile-drawer-actions") || document.getElementById("btn-open-sidebar");
+        if (sidebar && !sidebar.classList.contains("open")) {
+          sidebar.classList.add("open");
+          if (sidebarOverlay) sidebarOverlay.classList.add("show");
+          sidebar.dataset.openedByTour = "true";
+        }
+      } else {
+        // Desktop / Laptop view: elevate topbar and scroll to very top
+        targetEl = document.getElementById("topbar-actions-group");
+        if (topbar) topbar.classList.add("tour-topbar-elevated");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
     if (targetEl) {
       if (step.elementId === "ai-attacks-panel" && targetEl.style.display === "none") {
         targetEl.dataset.tempTourDisplay = "true";
@@ -1582,8 +1607,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       activeSpotlightEl = targetEl;
       targetEl.classList.add("tour-spotlight-active");
-      const scrollBlock = window.innerWidth <= 640 ? "start" : "center";
-      targetEl.scrollIntoView({ behavior: "smooth", block: scrollBlock });
+      if (step.elementId !== "topbar-actions-group" || window.innerWidth <= 768) {
+        const scrollBlock = window.innerWidth <= 640 ? "start" : "center";
+        targetEl.scrollIntoView({ behavior: "smooth", block: scrollBlock });
+      }
     }
 
     if (tourStepBadge) {
@@ -1659,6 +1686,16 @@ document.addEventListener("DOMContentLoaded", () => {
         delete activeSpotlightEl.dataset.tempTourDisplay;
       }
       activeSpotlightEl = null;
+    }
+    const topbar = document.querySelector(".app-topbar");
+    if (topbar) topbar.classList.remove("tour-topbar-elevated");
+
+    const sidebar = document.getElementById("app-sidebar");
+    const sidebarOverlay = document.getElementById("sidebar-overlay");
+    if (sidebar && sidebar.dataset.openedByTour === "true") {
+      sidebar.classList.remove("open");
+      if (sidebarOverlay) sidebarOverlay.classList.remove("show");
+      delete sidebar.dataset.openedByTour;
     }
     if (tourOverlay) {
       tourOverlay.classList.remove("active");
