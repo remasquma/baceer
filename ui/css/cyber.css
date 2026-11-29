@@ -1515,18 +1515,44 @@ tbody tr:hover td {
 }
 
 .baceer-tour-card {
-  position: fixed;
-  z-index: 10000;
-  width: 440px;
-  max-width: calc(100vw - 32px);
+  position: fixed !important;
+  z-index: 10001 !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  top: auto !important;
+  right: auto !important;
+  width: 520px !important;
+  max-width: calc(100vw - 32px) !important;
   background: var(--bg-card);
-  border: 1px solid rgba(14, 165, 233, 0.4);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(14, 165, 233, 0.25);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 18px 22px;
   color: var(--text-primary);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
   box-sizing: border-box;
+}
+
+.tour-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tour-step-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-color);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tour-step-dot.active {
+  background: #38bdf8;
+  width: 14px;
+  border-radius: var(--radius-pill);
 }
 
 .tour-card-header {
@@ -1637,6 +1663,7 @@ tbody tr:hover td {
     bottom: 14px !important;
     left: 12px !important;
     right: 12px !important;
+    transform: none !important;
     width: auto !important;
     max-width: none !important;
     border-radius: var(--radius-md) !important;

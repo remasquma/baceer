@@ -1460,6 +1460,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tourOverlay = document.getElementById("baceer-tour-overlay");
   const tourPopover = document.getElementById("baceer-tour-popover");
   const tourStepBadge = document.getElementById("tour-step-badge");
+  const tourStepDots = document.getElementById("tour-step-dots");
   const tourCardTitle = document.getElementById("tour-card-title");
   const tourCardContent = document.getElementById("tour-card-content");
   const btnTourClose = document.getElementById("btn-tour-close");
@@ -1551,55 +1552,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
-  function positionTourPopover(targetEl) {
-    if (!tourPopover) return;
-
-    // Mobile phones: dock card at bottom of viewport for optimal readability and touch control
-    if (window.innerWidth <= 640) {
-      tourPopover.style.top = "";
-      tourPopover.style.bottom = "14px";
-      tourPopover.style.left = "12px";
-      tourPopover.style.right = "12px";
-      return;
-    }
-
-    const popoverRect = tourPopover.getBoundingClientRect();
-    const popoverWidth = popoverRect.width || 440;
-    const popoverHeight = popoverRect.height || 220;
-    const margin = 16;
-
-    if (!targetEl) {
-      tourPopover.style.top = `calc(50% - ${popoverHeight / 2}px)`;
-      tourPopover.style.left = `calc(50% - ${popoverWidth / 2}px)`;
-      tourPopover.style.bottom = "";
-      tourPopover.style.right = "";
-      return;
-    }
-
-    const rect = targetEl.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-
-    let top = rect.bottom + margin;
-    if (top + popoverHeight > viewportHeight - margin) {
-      top = rect.top - popoverHeight - margin;
-    }
-    if (top < margin) {
-      top = margin;
-    }
-
-    let left = rect.left + (rect.width / 2) - (popoverWidth / 2);
-    if (left < margin) left = margin;
-    if (left + popoverWidth > viewportWidth - margin) {
-      left = viewportWidth - popoverWidth - margin;
-    }
-
-    tourPopover.style.top = `${Math.round(top)}px`;
-    tourPopover.style.left = `${Math.round(left)}px`;
-    tourPopover.style.bottom = "";
-    tourPopover.style.right = "";
-  }
-
   function showTourStep(index) {
     const steps = tourSteps[currentLang] || tourSteps.ar;
     if (index < 0 || index >= steps.length) {
@@ -1640,6 +1592,16 @@ document.addEventListener("DOMContentLoaded", () => {
         : `Step ${index + 1} of ${steps.length}`;
       tourStepBadge.innerText = stepText;
     }
+    if (tourStepDots) {
+      tourStepDots.innerHTML = steps.map((_, i) =>
+        `<span class="tour-step-dot ${i === index ? 'active' : ''}" data-step="${i}"></span>`
+      ).join("");
+      tourStepDots.querySelectorAll(".tour-step-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          showTourStep(Number(dot.dataset.step));
+        });
+      });
+    }
     if (tourCardTitle) {
       tourCardTitle.innerText = step.title;
     }
@@ -1664,13 +1626,13 @@ document.addEventListener("DOMContentLoaded", () => {
       btnTourSkip.innerText = currentLang === "ar" ? "تخطي الشرح" : "Skip Guide";
     }
 
+    // Immediately display overlay and anchored HUD card without lag or race condition
     if (tourOverlay) {
       tourOverlay.style.display = "block";
-      setTimeout(() => tourOverlay.classList.add("active"), 10);
+      tourOverlay.classList.add("active");
     }
     if (tourPopover) {
       tourPopover.style.display = "block";
-      setTimeout(() => positionTourPopover(targetEl), 60);
     }
   }
 
@@ -1768,20 +1730,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  window.addEventListener("resize", () => {
-    if (tourPopover && tourPopover.style.display !== "none") {
-      const steps = tourSteps[currentLang] || tourSteps.ar;
-      const step = steps[currentTourIndex];
-      const targetEl = step ? document.getElementById(step.elementId) : null;
-      positionTourPopover(targetEl);
-    }
-  });
-
-  // Check First-Time Visit
+  // Check First-Time Visit (quick & crisp launch)
   if (!localStorage.getItem("baceer_tour_completed")) {
     setTimeout(() => {
       showTourStep(0);
-    }, 900);
+    }, 400);
   }
 
   // Sample Targets Pills Click Listener
