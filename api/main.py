@@ -6,8 +6,9 @@ import os
 import ipaddress
 import time
 import subprocess
+import logging
 from contextlib import asynccontextmanager
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Set, List
 from urllib.parse import urlsplit
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Response
 from fastapi.responses import JSONResponse
@@ -20,6 +21,7 @@ from config.settings import AuditConfig
 from core.logging_config import setup_secure_logging
 
 setup_secure_logging()
+logger = logging.getLogger("baceer.api")
 
 from core.db.database import get_db, init_db
 from core.db.schema import Project, Vulnerability, AttackExecutionLog
