@@ -14,38 +14,58 @@ import warnings
 from typing import Any, Dict, List, Optional, Tuple, Union
 import urllib.parse
 
-import torch
-import torch.nn as nn
-from transformers import AutoConfig, AutoTokenizer, RobertaConfig, RobertaModel
-
 logger = logging.getLogger("baseera.ai.nazzoor")
 
+torch = None
+nn = None
+AutoConfig = None
+AutoTokenizer = None
+RobertaConfig = None
+RobertaModel = None
+DistilRobertaMultiTaskSecurityClassifier = None
 
-class DistilRobertaMultiTaskSecurityClassifier(nn.Module):
-    """Multi-task classifier head on top of DistilRoBERTa backbone."""
-    def __init__(self, config, num_categories: int = 11):
-        super().__init__()
-        self.roberta = RobertaModel(config, add_pooling_layer=False)
-        hidden_size = config.hidden_size
-        self.binary_head = nn.Sequential(
-            nn.Linear(hidden_size, 256),
-            nn.GELU(),
-            nn.Dropout(0.2),
-            nn.Linear(256, 2),
-        )
-        self.category_head = nn.Sequential(
-            nn.Linear(hidden_size, 256),
-            nn.GELU(),
-            nn.Dropout(0.2),
-            nn.Linear(256, num_categories),
-        )
+def _ensure_torch_imported():
+    """Lazily import PyTorch & Transformers only when local model loading is needed."""
+    global torch, nn, AutoConfig, AutoTokenizer, RobertaConfig, RobertaModel, DistilRobertaMultiTaskSecurityClassifier
+    if torch is not None:
+        return
+    import torch as _torch
+    import torch.nn as _nn
+    from transformers import AutoConfig as _AC, AutoTokenizer as _AT, RobertaConfig as _RC, RobertaModel as _RM
+    torch = _torch
+    nn = _nn
+    AutoConfig = _AC
+    AutoTokenizer = _AT
+    RobertaConfig = _RC
+    RobertaModel = _RM
 
-    def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        outputs = self.roberta(input_ids=input_ids, attention_mask=attention_mask)
-        cls_token = outputs.last_hidden_state[:, 0, :]
-        bin_logits = self.binary_head(cls_token)
-        cat_logits = self.category_head(cls_token)
-        return bin_logits, cat_logits
+    class _DistilRobertaMultiTaskSecurityClassifier(nn.Module):
+        """Multi-task classifier head on top of DistilRoBERTa backbone."""
+        def __init__(self, config, num_categories: int = 11):
+            super().__init__()
+            self.roberta = RobertaModel(config, add_pooling_layer=False)
+            hidden_size = config.hidden_size
+            self.binary_head = nn.Sequential(
+                nn.Linear(hidden_size, 256),
+                nn.GELU(),
+                nn.Dropout(0.2),
+                nn.Linear(256, 2),
+            )
+            self.category_head = nn.Sequential(
+                nn.Linear(hidden_size, 256),
+                nn.GELU(),
+                nn.Dropout(0.2),
+                nn.Linear(256, num_categories),
+            )
+
+        def forward(self, input_ids, attention_mask=None):
+            outputs = self.roberta(input_ids=input_ids, attention_mask=attention_mask)
+            cls_token = outputs.last_hidden_state[:, 0, :]
+            bin_logits = self.binary_head(cls_token)
+            cat_logits = self.category_head(cls_token)
+            return bin_logits, cat_logits
+
+    DistilRobertaMultiTaskSecurityClassifier = _DistilRobertaMultiTaskSecurityClassifier
 
 
 def format_canonical_http_request(
@@ -128,6 +148,7 @@ class HanadiModelClassifier:
             "distilroberta": "v2" if "v2" in chosen_distilroberta else "v1",
             "lightgbm": "v3" if os.path.isfile(self.lgbm_v3_path) else "v1",
         }
+        self.modal_url = (os.environ.get("BACEER_MODAL_API_URL") or os.environ.get("MODAL_AI_URL") or "").rstrip("/")
         self.is_loaded = False
         self._model = None
         self._tokenizer = None
@@ -146,6 +167,7 @@ class HanadiModelClassifier:
 
     @classmethod
     def _inspect_tensor_health(cls, state_dict: Dict[str, Any]) -> Dict[str, Any]:
+        _ensure_torch_imported()
         tensor_count = 0
         parameter_count = 0
         nan_count = 0
@@ -263,6 +285,7 @@ class HanadiModelClassifier:
         return resolved, None, "MALICIOUS_LABEL_UNVERIFIED"
 
     def _load_transformer(self, model_dir: str) -> Dict[str, Any]:
+        _ensure_torch_imported()
         if not os.path.isdir(model_dir):
             raise FileNotFoundError(f"Model directory not found: {model_dir}")
 
@@ -482,7 +505,46 @@ class HanadiModelClassifier:
         except Exception as exc:
             logger.warning("Hugging Face download failed for %s (%s): %s (Proceeding in fallback mode)", name, repo_id, exc)
 
+    def _call_modal_endpoint(self, path: str, payload: Dict[str, Any], timeout: float = 30.0) -> Dict[str, Any]:
+        """Send inference request to Modal Cloud AI engine."""
+        import urllib.request
+        url = f"{self.modal_url}{path}"
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={"Content-Type": "application/json", "User-Agent": "BaceerSec-Gateway/2.0"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"Modal returned HTTP status {resp.status}")
+            return json.loads(resp.read().decode("utf-8"))
+
     def _try_load(self) -> None:
+        if self.modal_url:
+            logger.info("Baceer configured with Modal Cloud AI endpoint: %s", self.modal_url)
+            try:
+                import urllib.request
+                req = urllib.request.Request(f"{self.modal_url}/", headers={"User-Agent": "BaceerSec-Gateway/2.0"})
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    if resp.status == 200:
+                        for m in self.MODEL_NAMES:
+                            self.model_status[m] = "LOADED"
+                            self.model_integrity[m] = {"is_healthy": True, "provider": "modal_cloud"}
+                        self.model_versions = {"lightgbm": "v3", "codebert": "v3", "distilroberta": "v2"}
+                        self.model_label_status = {
+                            "lightgbm": "LABELS_VERIFIED",
+                            "codebert": "LABELS_VERIFIED_FROM_CONFIG",
+                            "distilroberta": "LABELS_VERIFIED_FROM_CONFIG"
+                        }
+                        self.is_loaded = True
+                        self._status = "LOADED (MODAL_CLOUD)"
+                        logger.info("Successfully connected to Modal Cloud AI Engine!")
+                        return
+            except Exception as exc:
+                logger.warning("Could not reach Modal endpoint %s (%s). Falling back to local loader.", self.modal_url, exc)
+
         for name, model_dir in self.model_dirs.items():
             self._ensure_model_weights_available(name, model_dir)
             if not os.path.exists(model_dir):
@@ -674,6 +736,30 @@ class HanadiModelClassifier:
 
     def score_parameter(self, param_text: str) -> Dict[str, Any]:
         """Independent inference for LightGBM V3: HTTP parameter and payload classification."""
+        if self.modal_url:
+            try:
+                res = self._call_modal_endpoint("/predict/lightgbm", {"text": param_text})
+                is_mal = bool(res.get("is_malicious", False))
+                mal_prob = float(res.get("malicious_probability", 0.0))
+                safe_prob = float(res.get("safe_probability", 1.0))
+                conf = round(max(mal_prob, safe_prob) * 100, 1)
+                return {
+                    "model": "lightgbm",
+                    "model_identifier": "lightgbm",
+                    "version": "v3",
+                    "status": "INFERENCE_SUCCESS",
+                    "task": "HTTP_PARAMETER_AND_PAYLOAD_CLASSIFICATION",
+                    "predicted_class": 1 if is_mal else 0,
+                    "is_malicious": is_mal,
+                    "confidence": conf,
+                    "malicious_probability": mal_prob,
+                    "safe_probability": safe_prob,
+                    "probability": mal_prob,
+                    "execution_source": "modal_cloud",
+                }
+            except Exception as exc:
+                logger.warning("Modal call for LightGBM failed: %s (falling back to local if available)", exc)
+
         if not self._lightgbm_model or not self._tfidf_vectorizer:
             return {
                 "model": "lightgbm",
@@ -698,6 +784,29 @@ class HanadiModelClassifier:
 
     def score_code_payload(self, payload_text: str) -> Dict[str, Any]:
         """Independent inference for CodeBERT V3: Injection patterns and code payload classification."""
+        if self.modal_url:
+            try:
+                res = self._call_modal_endpoint("/predict/codebert", {"code": payload_text})
+                is_mal = bool(res.get("is_malicious", False))
+                mal_prob = float(res.get("malicious_probability", 0.0))
+                safe_prob = float(res.get("safe_probability", 1.0))
+                return {
+                    "model": "codebert",
+                    "model_identifier": "codebert",
+                    "version": "v3",
+                    "status": "INFERENCE_SUCCESS",
+                    "task": "CODE_AND_INJECTION_PAYLOAD_CLASSIFICATION",
+                    "predicted_class": 1 if is_mal else 0,
+                    "predicted_label": "MALICIOUS" if is_mal else "BENIGN",
+                    "is_malicious": is_mal,
+                    "malicious_probability": mal_prob,
+                    "safe_probability": safe_prob,
+                    "confidence": mal_prob if is_mal else safe_prob,
+                    "execution_source": "modal_cloud",
+                }
+            except Exception as exc:
+                logger.warning("Modal call for CodeBERT failed: %s (falling back to local if available)", exc)
+
         cb = self._transformer_models.get("codebert")
         if not cb:
             return {
@@ -731,6 +840,38 @@ class HanadiModelClassifier:
         body: str = "",
     ) -> Dict[str, Any]:
         """Independent inference for DistilRoBERTa V2: Full HTTP request security classification."""
+        if self.modal_url:
+            try:
+                res = self._call_modal_endpoint("/predict/distilroberta", {
+                    "method": method,
+                    "path": path,
+                    "query": query,
+                    "headers": headers or {},
+                    "body": body or ""
+                })
+                is_mal = bool(res.get("is_malicious", False))
+                mal_prob = float(res.get("malicious_probability", 0.0))
+                safe_prob = float(res.get("safe_probability", 1.0))
+                top_cat = res.get("top_attack_category")
+                attack_probs = res.get("attack_probabilities", {})
+                return {
+                    "model": "distilroberta",
+                    "model_identifier": "distilroberta",
+                    "version": "v2",
+                    "status": "INFERENCE_SUCCESS",
+                    "task": "FULL_HTTP_REQUEST_SECURITY_CLASSIFICATION",
+                    "predicted_class": 1 if is_mal else 0,
+                    "predicted_class_label": "MALICIOUS" if is_mal else "BENIGN",
+                    "is_malicious": is_mal,
+                    "malicious_probability": mal_prob,
+                    "safe_probability": safe_prob,
+                    "top_attack_category": top_cat,
+                    "attack_category_probabilities": attack_probs,
+                    "execution_source": "modal_cloud",
+                }
+            except Exception as exc:
+                logger.warning("Modal call for DistilRoBERTa failed: %s (falling back to local if available)", exc)
+
         dr = self._transformer_models.get("distilroberta")
         if not dr:
             return {

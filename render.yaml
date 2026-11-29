@@ -1,12 +1,14 @@
 services:
   - type: web
-    name: baseera-sec
+    name: baceer
     runtime: docker
     dockerfilePath: Dockerfile
-    plan: standard
+    plan: free
     region: oregon
     envVars:
       - key: BASEERA_CLOUD_MODE
         value: "1"
       - key: BASEERA_LOG_LEVEL
         value: "INFO"
+      - key: BACEER_MODAL_API_URL
+        value: "https://remasquma--baceer-ai-api-fastapi-app.us-east.modal.run"
