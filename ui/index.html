@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Baceer — بصير الثغرات الأمنية | Team 2Bit</title>
-  <link rel="stylesheet" href="css/cyber.css?v=20261122_v10">
+  <link rel="stylesheet" href="css/cyber.css?v=20261122_v12">
 </head>
 <body>
 
@@ -67,6 +67,29 @@
         </a>
       </nav>
 
+      <!-- Mobile Topbar Actions Drawer (Visible only on mobile <= 768px inside the drawer) -->
+      <div class="mobile-drawer-actions">
+        <div class="nav-section-title" id="lbl-mobile-actions-title">إجراءات المنصة والتقارير</div>
+        <div class="mobile-drawer-actions-grid">
+          <button id="btn-mobile-tour" class="mobile-action-pill tour" type="button">
+            <span style="font-weight: 800; font-family: monospace;">?</span>
+            <span id="txt-mobile-tour">الجولة التعريفية</span>
+          </button>
+          <button id="btn-mobile-benchmark" class="mobile-action-pill benchmark" type="button">
+            <span id="txt-mobile-benchmark">نتائج الاختبار الاصطناعي</span>
+          </button>
+          <button id="btn-mobile-pdf" class="mobile-action-pill" type="button">
+            <span id="txt-mobile-pdf">تصدير PDF</span>
+          </button>
+          <button id="btn-mobile-html" class="mobile-action-pill" type="button">
+            <span id="txt-mobile-html">معاينة HTML</span>
+          </button>
+          <button id="btn-mobile-sarif" class="mobile-action-pill" type="button">
+            <span id="txt-mobile-sarif">SARIF 2.1.0</span>
+          </button>
+        </div>
+      </div>
+
       <!-- AI Models Status Widget -->
       <div class="sidebar-ai-widget">
         <div class="ai-widget-header">
@@ -84,9 +107,6 @@
           </button>
           <button id="btn-lang-toggle" class="btn-toggle-switch">
             <span class="toggle-text">English</span>
-          </button>
-          <button id="btn-sidebar-tour" class="btn-toggle-switch" style="width: 100%; margin-top: 6px;">
-            <span class="toggle-text" id="txt-sidebar-tour">الجولة التعريفية (?)</span>
           </button>
         </div>
       </div>
@@ -591,6 +611,6 @@
     </div>
   </div>
 
-  <script src="js/dashboard.js?v=20261122_v11"></script>
+  <script src="js/dashboard.js?v=20261122_v12"></script>
 </body>
 </html>

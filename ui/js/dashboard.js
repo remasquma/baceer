@@ -319,6 +319,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnBenchmark = document.getElementById("btn-owasp-benchmark");
     if (btnBenchmark) btnBenchmark.innerHTML = `<span>${dict.btnBenchmark}</span>`;
 
+    // Mobile Drawer Platform Actions
+    setText("lbl-mobile-actions-title", currentLang === "ar" ? "إجراءات المنصة والتقارير" : "Platform Actions & Reports");
+    setText("txt-mobile-tour", dict.btnTour);
+    setText("txt-mobile-benchmark", dict.btnBenchmark);
+    setText("txt-mobile-pdf", dict.btnExportPdf);
+    setText("txt-mobile-html", dict.btnExportHtml);
+    setText("txt-mobile-sarif", dict.btnExportSarif);
+
     // Sidebar Nav Links
     setText("nav-dashboard", dict.navDashboard);
     setText("nav-target", dict.navTarget);
@@ -810,7 +818,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resetDashboardState();
 
       if (btnCancelAudit) {
-        btnCancelAudit.style.display = "inline-flex";
+        btnCancelAudit.style.display = "flex";
         btnCancelAudit.disabled = false;
         setText("txt-btn-cancel", i18n[currentLang].btnCancelAudit);
       }
@@ -1612,6 +1620,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let targetEl = document.getElementById(step.elementId);
+    if (step.elementId === "btn-start-tour" && window.innerWidth <= 768) {
+      targetEl = document.getElementById("btn-open-sidebar");
+    }
     if (targetEl) {
       if (step.elementId === "ai-attacks-panel" && targetEl.style.display === "none") {
         targetEl.dataset.tempTourDisplay = "true";
@@ -1702,14 +1713,58 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnTourSkip) btnTourSkip.addEventListener("click", closeTour);
   if (btnTourClose) btnTourClose.addEventListener("click", closeTour);
   if (tourOverlay) tourOverlay.addEventListener("click", closeTour);
+  function closeMobileNav() {
+    const sidebar = document.getElementById("app-sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    if (sidebar) sidebar.classList.remove("open");
+    if (overlay) overlay.classList.remove("show");
+  }
+
   if (btnStartTour) btnStartTour.addEventListener("click", () => showTourStep(0));
   if (btnSidebarTour) {
     btnSidebarTour.addEventListener("click", () => {
-      const sidebar = document.getElementById("app-sidebar");
-      const overlay = document.getElementById("sidebar-overlay");
-      if (sidebar) sidebar.classList.remove("open");
-      if (overlay) overlay.classList.remove("show");
+      closeMobileNav();
       showTourStep(0);
+    });
+  }
+
+  // Wire Mobile Drawer Actions
+  const btnMobileTour = document.getElementById("btn-mobile-tour");
+  const btnMobileBenchmark = document.getElementById("btn-mobile-benchmark");
+  const btnMobilePdf = document.getElementById("btn-mobile-pdf");
+  const btnMobileHtml = document.getElementById("btn-mobile-html");
+  const btnMobileSarif = document.getElementById("btn-mobile-sarif");
+
+  if (btnMobileTour) {
+    btnMobileTour.addEventListener("click", () => {
+      closeMobileNav();
+      showTourStep(0);
+    });
+  }
+  if (btnMobileBenchmark) {
+    btnMobileBenchmark.addEventListener("click", () => {
+      closeMobileNav();
+      loadBenchmarkData();
+    });
+  }
+  if (btnMobilePdf) {
+    btnMobilePdf.addEventListener("click", () => {
+      closeMobileNav();
+      downloadReportFile("pdf");
+    });
+  }
+  if (btnMobileHtml) {
+    btnMobileHtml.addEventListener("click", () => {
+      closeMobileNav();
+      const projId = activeProjectId || 1;
+      if (reportIframe) reportIframe.src = `/api/reports/export/${projId}/html?lang=${currentLang}`;
+      if (reportModal) reportModal.style.display = "flex";
+    });
+  }
+  if (btnMobileSarif) {
+    btnMobileSarif.addEventListener("click", () => {
+      closeMobileNav();
+      downloadReportFile("sarif");
     });
   }
 
