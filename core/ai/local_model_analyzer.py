@@ -1011,48 +1011,71 @@ class HanadiModelClassifier:
         rule_signals, rule_match_weight = self._extract_rule_signals(safe_input)
         model_results: Dict[str, Dict[str, Any]] = {}
 
-        for name, loaded in self._transformer_models.items():
+        if self.modal_url and not self._transformer_models:
             try:
-                # If DistilRoBERTa V2 multitask, format as structured HTTP request
-                if loaded.get("is_multitask"):
-                    structured = (
-                        safe_input
-                        if "[METHOD]" in safe_input
-                        else format_canonical_http_request(method="GET", path="/", query=safe_input)
-                    )
-                    result = self._score_transformer(structured, loaded, model_name=name)
-                else:
-                    result = self._score_transformer(safe_input, loaded, model_name=name)
+                cb_res = self.score_code_payload(safe_input)
+                cb_res["engine"] = "codebert_v3"
+                model_results["codebert"] = cb_res
+            except Exception as e:
+                logger.warning("Modal CodeBERT in score_text failed: %s", e)
 
-                result["status"] = "INFERENCE_SUCCESS"
-                result["engine"] = f"{name}_{loaded.get('version', 'v3')}"
-                model_results[name] = result
-            except Exception as exc:
-                logger.exception("Inference failed for %s model", name)
-                model_results[name] = {
-                    "model_identifier": name,
-                    "loading_status": self.model_status.get(name, "LOADED"),
-                    "status": "INFERENCE_FAILED",
-                    "error": str(exc),
-                    "consumed_by_decision_logic": False,
-                }
-
-        lgbm_res = None
-        if self._lightgbm_model is not None and self._tfidf_vectorizer is not None:
             try:
-                lgbm_res = self._score_lightgbm(safe_input)
-                lgbm_res.setdefault("status", "INFERENCE_SUCCESS")
-                lgbm_res["engine"] = f"lightgbm_{self.model_versions.get('lightgbm', 'v3')}"
+                dr_res = self.score_full_http(method="GET", path="/", query=safe_input)
+                dr_res["engine"] = "distilroberta_v2"
+                model_results["distilroberta"] = dr_res
+            except Exception as e:
+                logger.warning("Modal DistilRoBERTa in score_text failed: %s", e)
+
+            try:
+                lgbm_res = self.score_parameter(safe_input)
+                lgbm_res["engine"] = "lightgbm_v3"
                 model_results["lightgbm"] = lgbm_res
-            except Exception as exc:
-                logger.exception("Inference failed for LightGBM model")
-                model_results["lightgbm"] = {
-                    "model_identifier": "lightgbm",
-                    "loading_status": self.model_status.get("lightgbm", "LOADED"),
-                    "status": "INFERENCE_FAILED",
-                    "error": str(exc),
-                    "consumed_by_decision_logic": True,
-                }
+            except Exception as e:
+                logger.warning("Modal LightGBM in score_text failed: %s", e)
+                lgbm_res = None
+        else:
+            for name, loaded in self._transformer_models.items():
+                try:
+                    # If DistilRoBERTa V2 multitask, format as structured HTTP request
+                    if loaded.get("is_multitask"):
+                        structured = (
+                            safe_input
+                            if "[METHOD]" in safe_input
+                            else format_canonical_http_request(method="GET", path="/", query=safe_input)
+                        )
+                        result = self._score_transformer(structured, loaded, model_name=name)
+                    else:
+                        result = self._score_transformer(safe_input, loaded, model_name=name)
+
+                    result["status"] = "INFERENCE_SUCCESS"
+                    result["engine"] = f"{name}_{loaded.get('version', 'v3')}"
+                    model_results[name] = result
+                except Exception as exc:
+                    logger.exception("Inference failed for %s model", name)
+                    model_results[name] = {
+                        "model_identifier": name,
+                        "loading_status": self.model_status.get(name, "LOADED"),
+                        "status": "INFERENCE_FAILED",
+                        "error": str(exc),
+                        "consumed_by_decision_logic": False,
+                    }
+
+            lgbm_res = None
+            if self._lightgbm_model is not None and self._tfidf_vectorizer is not None:
+                try:
+                    lgbm_res = self._score_lightgbm(safe_input)
+                    lgbm_res.setdefault("status", "INFERENCE_SUCCESS")
+                    lgbm_res["engine"] = f"lightgbm_{self.model_versions.get('lightgbm', 'v3')}"
+                    model_results["lightgbm"] = lgbm_res
+                except Exception as exc:
+                    logger.exception("Inference failed for LightGBM model")
+                    model_results["lightgbm"] = {
+                        "model_identifier": "lightgbm",
+                        "loading_status": self.model_status.get("lightgbm", "LOADED"),
+                        "status": "INFERENCE_FAILED",
+                        "error": str(exc),
+                        "consumed_by_decision_logic": True,
+                    }
 
         lgbm_malicious_prob = lgbm_res.get("malicious_probability", 0.0) if lgbm_res else 0.0
         combined_prob = max(lgbm_malicious_prob, rule_match_weight)
