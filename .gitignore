@@ -46,3 +46,13 @@ uploads/*
 Thumbs.db
 remas/
 backups/
+
+# Internal Development & Audit Reports (kept locally only)
+/BACEER_*.md
+/BASEERASEC_*.md
+/DISTILROBERTA_*.md
+/MODAL_*.md
+/PHASE_*.md
+/PHASE_*.json
+/IMPLEMENTATION_LOG.md
+/CHANGELOG.md
