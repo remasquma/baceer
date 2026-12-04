@@ -1,6 +1,5 @@
 ---
-title: Baseera Sec - Cognitive VAPT Platform
-emoji: 🛡️
+title: Baceer - Cognitive VAPT Platform
 colorFrom: blue
 colorTo: indigo
 sdk: docker
@@ -8,7 +7,7 @@ app_port: 7860
 pinned: false
 ---
 
-# بصيرة للأمن السيبراني | Baseera Sec
+# بصير للأمن السيبراني | Baceer
 
 أداة تجريبية محلية لفحص تطبيقات الويب والحزم البرمجية وتوثيق النتائج. لا تضمن
 الأداة كشف جميع الثغرات، أو انعدام الإنذارات الكاذبة، ولا تُعد شهادة امتثال أو
